@@ -1,0 +1,77 @@
+name: Verify app sound ledger scope
+on:
+  push:
+    branches: [validation/r2-gestalt-audio-ledger-20261129]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-regressions:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 311f78999d9f5f062f7e3b4c6374684782be5382
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ba13c37d32a6ec68cf928b6a350f1b13a199bbff
+          path: candidate
+          persist-credentials: false
+      - name: Record toolchain and exact source tree
+        run: |
+          uname -s
+          xcodebuild -version
+          swiftc --version
+          test "$(git -C candidate rev-parse HEAD^{tree})" = cd8e146102178dfd9d6c456c92c74c013c1a75e4
+      - name: Run native baseline, regression, and existing app sound tests
+        run: |
+          ulimit -c 0
+          python3 validation/run_audio_ledger_checks.py --baseline baseline --candidate candidate --output "$RUNNER_TEMP/audio-ledger-evidence"
+      - name: Preserve native results and source provenance
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-sound-ledger-evidence
+          path: |
+            ${{ runner.temp }}/audio-ledger-evidence/**/*.log
+            ${{ runner.temp }}/audio-ledger-evidence/**/provenance.json
+            ${{ runner.temp }}/audio-ledger-evidence/results.json
+          retention-days: 14
+  simulator-build:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ba13c37d32a6ec68cf928b6a350f1b13a199bbff
+          persist-credentials: false
+      - name: Verify exact contribution tree
+        run: test "$(git rev-parse HEAD^{tree})" = cd8e146102178dfd9d6c456c92c74c013c1a75e4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Restore native device console
+        id: gxconsole-cache
+        uses: actions/cache@v4
+        with:
+          path: Native/DeviceConsole/build/GXDeviceConsole.xcframework
+          key: gxconsole-${{ runner.os }}-${{ hashFiles('Native/DeviceConsole/build-xcframework.sh', 'Native/DeviceConsole/Cargo.toml', 'Native/DeviceConsole/Cargo.lock', 'Native/DeviceConsole/src/**', 'Native/DeviceConsole/vendor/**') }}
+      - name: Build native device console
+        if: steps.gxconsole-cache.outputs.cache-hit != 'true'
+        run: |
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          command -v nasm >/dev/null || brew install nasm
+          cd Native/DeviceConsole
+          ./build-xcframework.sh
+      - name: Build app and embedded share extension
+        run: |
+          xcodebuild -quiet -project GestaltX.xcodeproj -target GestaltX \
+            -configuration Debug -sdk iphonesimulator \
+            SYMROOT="$RUNNER_TEMP/audio-ledger-app-build" CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build
