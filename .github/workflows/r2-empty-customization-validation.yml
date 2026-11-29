@@ -74,4 +74,4 @@ jobs:
           xcodebuild -quiet -project GestaltX.xcodeproj -target GestaltX \
             -configuration Debug -sdk iphonesimulator \
             SYMROOT="$RUNNER_TEMP/empty-file-app-build" CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build
+            CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build
