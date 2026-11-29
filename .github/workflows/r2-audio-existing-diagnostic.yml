@@ -1,0 +1,37 @@
+name: Diagnose existing app sound assertions
+on:
+  push:
+    branches: [validation/r2-gestalt-audio-existing-diagnostic-20261129]
+permissions:
+  contents: read
+jobs:
+  existing-suite-diagnostic:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 311f78999d9f5f062f7e3b4c6374684782be5382
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ba13c37d32a6ec68cf928b6a350f1b13a199bbff
+          path: candidate
+          persist-credentials: false
+      - name: Locate unchanged existing assertion failure on both revisions
+        run: |
+          ulimit -c 0
+          python3 validation/diagnose_audio_existing.py --baseline baseline --candidate candidate --output "$RUNNER_TEMP/audio-existing-diagnostic"
+      - name: Preserve diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: existing-audio-assertion-diagnostic
+          path: |
+            ${{ runner.temp }}/audio-existing-diagnostic/**/*.log
+            ${{ runner.temp }}/audio-existing-diagnostic/**/provenance.json
+          retention-days: 14
