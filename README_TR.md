@@ -5,7 +5,7 @@
 <h1 align="center">GestaltX</h1>
 
 [![Version](https://img.shields.io/badge/version-1.0.6-blue)](https://github.com/huamidev/GestaltX)
-[![Platform](https://img.shields.io/badge/iOS-27.x-black?logo=apple)](#uyumluluk)
+[![Platform](https://img.shields.io/badge/iOS-27.0--27.3b1-black?logo=apple)](#uyumluluk)
 [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
 [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
@@ -45,7 +45,7 @@ Kurtarma şu anda iPhone 11'den iPhone 15/15 Plus'a kadar (ikinci ve üçüncü 
 
 ## Uyumluluk
 
-**iOS / iPadOS 27.x** desteklenir. **Cihaz üzerinde MobileGestalt erişimi için iOS / iPadOS 26.x desteklenmez.** [worse_query](https://github.com/forcequitOS/worse_query) ile güçlendirilmiştir. SystemGroup erişimi iOS 27 gerektirir; kullanılabilir özellikler cihaza ve OS'a bağlıdır. Yerel plist düzenlemesi de desteklenir.
+**iOS / iPadOS 27.0 – 27.3 beta 1** desteklenir. **Cihaz üzerinde MobileGestalt erişimi için iOS / iPadOS 26.x desteklenmez.** [worse_query](https://github.com/forcequitOS/worse_query) ile güçlendirilmiştir. **worse_query yalnızca iOS / iPadOS 27.3 beta 1 ve öncesinde çalışır; 27.3 beta 2 ve sonrası desteklenmez.** SystemGroup erişimi iOS 27 gerektirir; kullanılabilir özellikler cihaza ve OS'a bağlıdır. Yerel plist düzenlemesi de desteklenir.
 
 İmzalama, en az bir kullanılabilir App Group içeren bir sertifika ve provisioning profili gerektirir. Uygulamayı ve gömülü paylaşılan uzantısını en az bir **ortak App Group** ile imzalayın ve yeniden imzalarken uzantıyı koruyun. Her iki işlem de çalışma zamanında fiilen imzalanan App Group'larını saptar. Dağıtılan IPA'lar, SideStore ve AltStore'un yeniden imzalarken bunları algılayabilmesi için bu yetenekleri gömülü olarak taşıyan geçici (ad-hoc) imzalarla imzalanır; geliştirici sertifikasıyla imzalanmazlar.
 

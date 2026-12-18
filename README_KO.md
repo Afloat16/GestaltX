@@ -5,7 +5,7 @@
 <h1 align="center">GestaltX</h1>
 
 [![Version](https://img.shields.io/badge/version-1.0.6-blue)](https://github.com/huamidev/GestaltX)
-[![Platform](https://img.shields.io/badge/iOS-27.x-black?logo=apple)](#호환성)
+[![Platform](https://img.shields.io/badge/iOS-27.0--27.3b1-black?logo=apple)](#호환성)
 [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
 [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
@@ -47,7 +47,7 @@ AI 활성화는 보통 지역 코드만 변경해도 시도할 수 있으며, �
 
 ## 호환성
 
-**iOS / iPadOS 27.x**를 지원합니다. **iOS / iPadOS 26.x에서는 기기의 MobileGestalt에 직접 접근하는 기능을 지원하지 않습니다.** [worse_query](https://github.com/forcequitOS/worse_query)를 사용하며 SystemGroup 접근에는 iOS 27이 필요합니다. 사용 가능한 기능은 기기와 OS에 따라 다르며, 로컬 plist 파일 편집도 지원합니다.
+**iOS / iPadOS 27.0 – 27.3 beta 1**을 지원합니다. **iOS / iPadOS 26.x에서는 기기의 MobileGestalt에 직접 접근하는 기능을 지원하지 않습니다.** [worse_query](https://github.com/forcequitOS/worse_query)를 사용합니다. **worse_query는 iOS / iPadOS 27.3 beta 1 이하에서만 작동하며 27.3 beta 2 이상은 지원하지 않습니다.** SystemGroup 접근에는 iOS 27이 필요합니다. 사용 가능한 기능은 기기와 OS에 따라 다르며, 로컬 plist 파일 편집도 지원합니다.
 
 앱을 서명하려면 App Group을 하나 이상 사용할 수 있는 인증서와 프로비저닝 프로파일이 필요합니다. 앱과 내장 공유 확장 프로그램이 **동일한 App Group을 하나 이상 사용하도록** 서명하고, 재서명할 때도 확장 프로그램을 유지하세요. 앱과 확장 프로그램은 실행 시 서명에 실제로 포함된 App Group을 확인합니다. 배포되는 IPA는 개발자 인증서 대신 ad-hoc 방식으로 서명되어 있으며, SideStore와 AltStore가 재서명할 때 인식할 수 있도록 해당 권한이 포함되어 있습니다.
 
