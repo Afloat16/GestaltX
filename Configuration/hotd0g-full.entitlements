@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  GestaltX 完整 entitlements（自行签名用）
+
+  需要替换的占位符：
+    TEAMID            -> 你证书的 Team ID（10 位）
+    com.huami.gestaltx-> 你的 bundle id（如果改了包名）
+    group.com.huami.gestultx -> 你 provisioning profile 里真实存在的 App Group
+
+  三块内容：
+    1) 标准签名键：application-identifier / team-identifier / keychain groups，
+       缺了这些装不上或起不来。
+    2) App Group：worse_query 通道要用；hotd0g 通道不需要，但留着不影响。
+    3) mach-lookup 例外：让沙盒允许查 com.apple.siri.VoiceShortcuts.xpc
+       这个名字，这是 hotd0g 通道能不能建立连接的前提。
+
+  注意：第 3 块决定能不能连上 daemon；连上之后 daemon 还会用
+  VCAccessSpecifier 按 audit token 再判一次（VoiceShortcuts 的
+  -[VCXPCServer listener:shouldAcceptNewConnection:]）。如果它要求的是
+  Apple 私有 entitlement，普通证书注入也过不去，装上也一样被 cancel。
+-->
+<plist version="1.0">
+<dict>
+	<!-- 1) 标准签名键：按你的证书/描述文件改 -->
+	<key>application-identifier</key>
+	<string>TEAMID.com.huami.gestaltx</string>
+	<key>com.apple.developer.team-identifier</key>
+	<string>TEAMID</string>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>TEAMID.com.huami.gestaltx</string>
+	</array>
+	<key>get-task-allow</key>
+	<true/>
+
+	<!-- 2) worse_query 通道用的 App Group -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.huami.gestultx</string>
+	</array>
+
+	<!-- 3) hotd0g 通道：mach-lookup 例外 -->
+	<key>com.apple.security.exception.mach-lookup.global-name</key>
+	<array>
+		<string>com.apple.siri.VoiceShortcuts.xpc</string>
+		<string>com.apple.siriactionsd.xpc</string>
+	</array>
+</dict>
+</plist>

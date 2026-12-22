@@ -33,6 +33,7 @@ final class GestaltManager: ObservableObject {
     @Published var subtype = 0
     @Published private(set) var wapiChoice: WAPIChoice = .keep
     @Published private(set) var cacheOptionChoice: CacheOptionChoice = .keep
+    @Published var accessRoute: Int = Int(GXCustomizationAccess.selectedAccessRoute())
     private let files: GestaltFileStore
     private var exploitLogObserver: NSObjectProtocol?
 
@@ -48,37 +49,21 @@ final class GestaltManager: ObservableObject {
             throw GestaltFailure("Device access is unavailable in the Simulator. Open a plist to explore GestaltX.")
             #else
             let target = (GestaltKeys.devicePath as NSString).deletingLastPathComponent
-            let signedGroups = GXEntitlementsReader.usableAppGroups()
-            guard !signedGroups.isEmpty else {
-                throw GestaltFailure("The signed app has no usable App Group. Enable its App Group capability and sign it again.")
-            }
-            // Re-signed certificates often carry several App Groups and only some of
-            // them hold a usable container, so try each one instead of trusting one.
-            var rejection: Int64 = -1
-            for signedGroup in signedGroups {
-                var handle = worse_query(target, signedGroup, false, false)
-                if handle == -4, let root = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: signedGroup) {
-                    // The exploit swaps Library/Caches for a symlink, so a container
-                    // without Library fails until the directory exists.
-                    try? FileManager.default.createDirectory(at: root.appendingPathComponent("Library/Caches"),
-                                                             withIntermediateDirectories: true)
-                    handle = worse_query(target, signedGroup, false, false)
-                }
-                if handle >= 0 { return handle }
-                rejection = handle
-            }
-            if rejection == -1 {
-                throw GestaltFailure("The signed app has no usable App Group. Enable its App Group capability and sign it again.")
-            }
-            throw GestaltFailure("MobileGestalt access was denied. Check the OS version and App Group signing.")
+            let handle = GXCustomizationAccess.acquirePath(target)
+            if handle >= 0 { return handle }
+            throw GestaltFailure("MobileGestalt access was denied. Check the OS version, signing entitlements, and Session Log.")
             #endif
         }, release: { worse_query_release($0) }, eventSink: { text in
+            let tagged = text.hasPrefix("[") ? text : "[device] " + text
             NotificationCenter.default.post(name: Notification.Name("GestaltX.worse_query.log"), object: nil,
-                                            userInfo: ["message": text])
+                                            userInfo: ["message": tagged])
         })
         exploitLogObserver = NotificationCenter.default.addObserver(forName: Notification.Name("GestaltX.worse_query.log"), object: nil, queue: nil) { [weak self] notification in
             guard let text = notification.userInfo?["message"] as? String else { return }
-            DispatchQueue.main.async { [weak self] in self?.log("[worse_query] " + text) }
+            DispatchQueue.main.async { [weak self] in
+                // Producers already tag their own exploit/route; never add a fake prefix.
+                self?.log(text)
+            }
         }
     }
 
@@ -257,6 +242,17 @@ final class GestaltManager: ObservableObject {
         } catch { failed(error); await reloadBackups() }
     }
     func clearLog() { logs = [] }
+
+    var accessRouteName: String {
+        GXCustomizationAccess.accessRouteName(forValue: accessRoute)
+    }
+
+    func selectAccessRoute(_ route: Int) {
+        let normalized = (route == 1 || route == 2) ? route : 0
+        GXCustomizationAccess.setSelectedAccessRoute(normalized)
+        accessRoute = Int(GXCustomizationAccess.selectedAccessRoute())
+        log("[access] Exploit route: \(accessRouteName)")
+    }
 
     // MARK: - Exploit-process logging
 

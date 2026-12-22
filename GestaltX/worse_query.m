@@ -54,7 +54,20 @@ static void wq_log(NSString *format, ...) {
     va_end(arguments);
     NSLog(@"[worse_query] %@", message);
     [[NSNotificationCenter defaultCenter] postNotificationName:@"GestaltX.worse_query.log"
-                                                      object:nil userInfo:@{@"message": message}];
+                                                      object:nil userInfo:@{@"message": [@"[worse_query] " stringByAppendingString:message]}];
+}
+
+// Handle release is route-neutral; never label it worse_query when hotd0g was used.
+static void wq_access_log(NSString *format, ...) NS_FORMAT_FUNCTION(1, 2);
+static void wq_access_log(NSString *format, ...) {
+    va_list arguments;
+    va_start(arguments, format);
+    NSString *message = [[NSString alloc] initWithFormat:format arguments:arguments];
+    va_end(arguments);
+    NSString *tagged = [@"[access] " stringByAppendingString:message];
+    NSLog(@"%@", tagged);
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"GestaltX.worse_query.log"
+                                                      object:nil userInfo:@{@"message": tagged}];
 }
 
 // So, who's ready for round two?
@@ -161,10 +174,10 @@ int64_t worse_query(NSString *target, NSString *group, bool alt_flags, bool crea
 
 // You should probably call this when you're done
 void worse_query_release(int64_t handle) {
-    if (handle < 0) { wq_log(@"Release skipped: invalid handle=%lld", (long long)handle); return; }
+    if (handle < 0) { wq_access_log(@"Release skipped: invalid handle=%lld", (long long)handle); return; }
     sandbox_extension_release_fn release_extension = (sandbox_extension_release_fn)dlsym(RTLD_DEFAULT, "sandbox_extension_release");
     if (release_extension) {
         int result = release_extension(handle);
-        wq_log(@"Extension release: handle=%lld result=%d", (long long)handle, result);
-    } else { wq_log(@"Extension release API unavailable"); }
+        wq_access_log(@"Extension release: handle=%lld result=%d", (long long)handle, result);
+    } else { wq_access_log(@"Extension release API unavailable"); }
 }

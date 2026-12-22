@@ -819,6 +819,10 @@ actor GestaltFileStore {
                 return DocumentSnapshot(data: readback, document: edited, source: .device, name: expected.name, originals: originals.fields, cachedOptionsOriginal: originals.cachedOptions, wapiOriginal: originals.wapi)
             } catch {
                 eventSink("Write/readback failed: " + error.localizedDescription)
+                if let present = try? Data(contentsOf: deviceURL), present == current {
+                    eventSink("Recovery: original file is still intact; nothing to restore")
+                    throw GestaltFailure("The write failed. The original file was left unchanged.")
+                }
                 eventSink("Recovery: restoring previous bytes")
                 do {
                     try current.write(to: deviceURL)

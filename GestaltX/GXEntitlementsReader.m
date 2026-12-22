@@ -21,7 +21,7 @@ static uint64_t GX64(const uint8_t *p, NSUInteger offset) {
 }
 static void GXLog(NSString *message) {
     [[NSNotificationCenter defaultCenter] postNotificationName:@"GestaltX.worse_query.log" object:nil
-                                                      userInfo:@{@"message": [@"App Group: " stringByAppendingString:message]}];
+                                                      userInfo:@{@"message": [@"[group] " stringByAppendingString:message]}];
 }
 static NSDictionary *GXSignature(const uint8_t *bytes, NSUInteger size) {
     if (size < 12 || OSSwapBigToHostInt32(GX32(bytes, 0)) != 0xfade0cc0) return nil;

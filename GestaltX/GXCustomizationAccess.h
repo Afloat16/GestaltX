@@ -2,6 +2,10 @@
 #import <Foundation/Foundation.h>
 NS_ASSUME_NONNULL_BEGIN
 @interface GXCustomizationAccess : NSObject
+/// 0 = auto, 1 = hotd0g, 2 = worse_query.
++ (NSInteger)selectedAccessRoute;
++ (void)setSelectedAccessRoute:(NSInteger)route;
++ (NSString *)accessRouteNameForValue:(NSInteger)route;
 + (nullable NSString *)containerForIdentifier:(NSString *)identifier NS_SWIFT_NAME(container(for:));
 + (int64_t)acquirePath:(NSString *)path;
 + (BOOL)openApplication:(NSString *)identifier;

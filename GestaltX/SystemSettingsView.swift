@@ -20,23 +20,14 @@ final class SystemSettingsModel: ObservableObject {
             #if targetEnvironment(simulator)
             throw GestaltFailure("Device access is unavailable in the Simulator. Open a plist to explore GestaltX.")
             #else
-            let groups = GXEntitlementsReader.usableAppGroups()
-            guard !groups.isEmpty else { throw GestaltFailure("The signed app has no usable App Group. Enable its App Group capability and sign it again.") }
-            for group in groups {
-                // This argument only skips the PoC's preflight lstat. The settings
-                // store creates a missing preference file only after Apply.
-                var handle = worse_query(path, group, false, true)
-                if handle == -4, let root = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) {
-                    try? FileManager.default.createDirectory(at: root.appendingPathComponent("Library/Caches"), withIntermediateDirectories: true)
-                    handle = worse_query(path, group, false, true)
-                }
-                if handle >= 0 { return handle }
-            }
+            let handle = GXCustomizationAccess.acquirePath(path)
+            if handle >= 0 { return handle }
             throw GestaltFailure("These system settings are not accessible on this device.")
             #endif
         }, release: { worse_query_release($0) }, event: { text in
+            let tagged = text.hasPrefix("[") ? text : "[device] " + text
             NotificationCenter.default.post(name: Notification.Name("GestaltX.worse_query.log"), object: nil,
-                                            userInfo: ["message": text])
+                                            userInfo: ["message": tagged])
         })
     }
     var hasChanges: Bool { !staged.isEmpty }

@@ -24,6 +24,22 @@ struct AboutView: View {
                 LabeledContent(L("Supported OS"), value: VersionSupport.range)
                 NavigationLink { CompatibilityView() } label: { Label(L("Compatibility"), systemImage: "iphone.badge.checkmark") }
             }
+            Section {
+                Picker(L("Access Route"), selection: Binding(
+                    get: { model.accessRoute },
+                    set: { model.selectAccessRoute($0) }
+                )) {
+                    Text("Auto").tag(0)
+                    Text("hotd0g").tag(1)
+                    Text("worse_query").tag(2)
+                }
+                .pickerStyle(.segmented)
+                LabeledContent(L("Active"), value: model.accessRouteName)
+            } header: {
+                Text(L("Exploit Route"))
+            } footer: {
+                Text(L("Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used."))
+            }
             Section(L("Special Thanks")) {
                 Link(destination: URL(string: "https://github.com/forcequitOS/worse_query")!) {
                     HStack(spacing: 12) {

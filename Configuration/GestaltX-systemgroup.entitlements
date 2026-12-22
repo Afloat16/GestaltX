@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Signing entitlements that give GestaltX the MobileGestalt cache on iOS 27.3.
+
+  com.apple.private.MobileContainerManager.allowed (or ...otherIdLookup) is what makes
+  containermanagerd issue a scope for a systemgroup container. Verified on a 27.3
+  (24C65) guest: class 13 + systemgroup.com.apple.mobilegestaltcache + part 3 returns a
+  token for .../Library/Caches, and the cache plist inside is readable and writable
+  through it. `lookup` alone and no entitlement both return no token.
+
+  Replace TEAMID.  Keep the App Group line only if your profile carries that group
+  (worse_query needs it; the SystemGroup route does not).
+-->
+<plist version="1.0">
+<dict>
+	<key>application-identifier</key>
+	<string>TEAMID.com.huami.gestaltx</string>
+	<key>com.apple.developer.team-identifier</key>
+	<string>TEAMID</string>
+	<key>get-task-allow</key>
+	<true/>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.huami.gestultx</string>
+	</array>
+	<key>com.apple.private.MobileContainerManager.allowed</key>
+	<true/>
+	<key>com.apple.private.MobileContainerManager.otherIdLookup</key>
+	<true/>
+	<key>com.apple.shortcuts.background-running</key>
+	<true/>
+</dict>
+</plist>

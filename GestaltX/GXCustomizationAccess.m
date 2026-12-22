@@ -5,6 +5,8 @@
 #import "GXEntitlementsReader.h"
 #import "GXLaunchServicesDatabase.h"
 #import "worse_query.h"
+#import "GXMGTokenAccess.h"
+#import "GXHotd0gAccess.h"
 #import <UIKit/UIKit.h>
 #include <sys/stat.h>
 #include <sys/mount.h>
@@ -23,9 +25,10 @@ static void GXAccessLog(NSString *format, ...) {
     va_start(arguments, format);
     NSString *message = [[NSString alloc] initWithFormat:format arguments:arguments];
     va_end(arguments);
+    NSString *tagged = [@"[access] " stringByAppendingString:message];
     NSLog(@"[GXAccess] %@", message);
     [[NSNotificationCenter defaultCenter] postNotificationName:@"GestaltX.worse_query.log"
-                                                      object:nil userInfo:@{@"message": message}];
+                                                      object:nil userInfo:@{@"message": tagged}];
 }
 
 // Snapshot of a container path's identity xattr for diagnostics. Called only at
@@ -433,17 +436,64 @@ static void GXDiscoverLaunchPaths(void) {
             if([b[@"identifier"]isEqualToString:own])return NSOrderedDescending;
             return [a[@"name"]localizedStandardCompare:b[@"name"]];
         }];
-        [[NSNotificationCenter defaultCenter]postNotificationName:@"GestaltX.worse_query.log" object:nil userInfo:@{@"message":[NSString stringWithFormat:@"Launch images: found %lu app(s).",(unsigned long)result.count]}];
+        [[NSNotificationCenter defaultCenter]postNotificationName:@"GestaltX.worse_query.log" object:nil userInfo:@{@"message":[NSString stringWithFormat:@"[access] Launch images: found %lu app(s).",(unsigned long)result.count]}];
         return result;
     }
 }
-+ (int64_t)acquirePath:(NSString *)path {
++ (NSInteger)selectedAccessRoute {
+    return (NSInteger)GXAccessRouteSelected();
+}
+
++ (void)setSelectedAccessRoute:(NSInteger)route {
+    GXSetAccessRoute((GXAccessRoute)route);
+}
+
++ (NSString *)accessRouteNameForValue:(NSInteger)route {
+    return GXAccessRouteName((GXAccessRoute)route);
+}
+
+static int64_t GXAcquireViaWorseQuery(NSString *path) {
+    int64_t handle = -1;
     for (NSString *group in GXEntitlementsReader.usableAppGroups) {
         // The final flag skips an unprivileged preflight stat; no target is created.
-        int64_t handle = worse_query(path, group, false, true);
+        handle = worse_query(path, group, false, true);
+        if (handle == -4) {
+            NSURL *root = [NSFileManager.defaultManager containerURLForSecurityApplicationGroupIdentifier:group];
+            if (root) {
+                // worse_query swaps Library/Caches for a symlink; a container without
+                // Library/Caches needs the directory first.
+                NSString *caches = [root.path stringByAppendingPathComponent:@"Library/Caches"];
+                [NSFileManager.defaultManager createDirectoryAtPath:caches
+                                        withIntermediateDirectories:YES attributes:nil error:nil];
+                handle = worse_query(path, group, false, true);
+            }
+        }
         if (handle >= 0) return handle;
     }
-    return -1;
+    return handle;
+}
+
++ (int64_t)acquirePath:(NSString *)path {
+    GXAccessRoute route = GXAccessRouteSelected();
+    if ([GXMGTokenAccess handlesPath:path]) {
+        return [GXMGTokenAccess acquireForPath:path route:route];
+    }
+
+    if (route == GXAccessRouteHotd0g) {
+        if (![GXHotd0gAccess supported]) return GXHotd0gErrorUnsupported;
+        return [GXHotd0gAccess acquirePath:path];
+    }
+    if (route == GXAccessRouteWorseQuery) {
+        return GXAcquireViaWorseQuery(path);
+    }
+
+    // Auto: try hotd0g first, then fall back to worse_query. Each channel logs
+    // under its own tag so the log names the exploit actually used.
+    if ([GXHotd0gAccess supported]) {
+        int64_t hot = [GXHotd0gAccess acquirePath:path];
+        if (hot >= 0) return hot;
+    }
+    return GXAcquireViaWorseQuery(path);
 }
 + (NSString *)containerForIdentifier:(NSString *)identifier {
     if (![GXAllowedApplications() containsObject:identifier]) return nil;
