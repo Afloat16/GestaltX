@@ -8,16 +8,12 @@ Build `12222100`.
 
 ### Added
 
-- hotd0g/Splork access backend and unified MobileGestalt cache route: legacy App Group query on iOS 26.0–27.2, hotd0g parent grant + single-group race on iOS 27.3+.
-- Oracle-free route selection in About: Auto, splork, and worse_query, with per-route log tags (`[splork]`, `[worse_query]`, `[mgcache]`).
-- Support range updated to **iOS 26.0 – 27.4 Beta** across the app, compatibility view and documentation.
-- Splork (hotd0g fork by huami1314 & lostfnm) and hotd0g credited in About and Credits & Licenses.
-- **Remove CH/A Restriction** preset (formerly Additional Options) sets the green-tea / not-green-tea cache flags; it can be used to attempt force-enabling Siri AI / Apple Intelligence and removing eSIM addition limits on CH/A devices (availability depends on model, OS and Apple services).
+- Device support extended to iOS 26.0 – 27.4 beta.
 
 ### Changed
 
-- Access logging now names the exploit that actually ran; scope path mismatches are rejected and failed writes report the original file as untouched.
-- Generic device reads/writes pick the selected access route consistently.
+- MobileGestalt token route rebuilt on top of splork (a fork of hotd0g),
+  using an ordinary signed App Group — no private entitlements required.
 
 ## [1.1.1] - 2026-11-14
 
