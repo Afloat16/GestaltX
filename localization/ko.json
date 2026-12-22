@@ -302,7 +302,6 @@
   "This device's identity could not be verified. Read MobileGestalt on this device and try sharing again.": "이 기기의 식별 정보를 교차 검증할 수 없습니다. 이 기기에서 먼저 MobileGestalt를 성공적으로 읽어 들인 다음 다시 공유를 시도해 보십시오.",
   "This plist belongs to another device and cannot be imported.": "공유된 plist 파일의 식별자가 현재 기기와 일치하지 않아 가져올 수 없습니다.",
   "This plist does not contain enough device identifiers to verify ownership.": "공유된 plist 파일 내에 해당 기기의 소유권을 검증할 수 있는 필수 기기 식별자가 부족합니다.",
-  "Additional Options": "추가 옵션",
   "MG Control": "MG Control",
   "Read MobileGestalt in Tools, or share this device's plist to GestaltX.": "도구 탭에서 기기의 MobileGestalt를 직접 읽어 들이거나, 파일 앱에서 이 기기의 plist 파일을 찾아 GestaltX로 공유하십시오.",
   "This plist has been verified for this device. Import it?": "이 plist 파일은 현재 기기용으로 무결성이 검증되었습니다. 파일 편집을 위해 가져오시겠습니까?",
@@ -518,5 +517,11 @@
   "Don't Ask Again": "다시 묻지 않기",
   "Cannot reach the device console. Open LocalDevVPN, wait for it to connect, then try again.": "기기 콘솔에 연결할 수 없습니다. LocalDevVPN을 열고 연결될 때까지 기다린 후 다시 시도하십시오.",
   "If this stays here, open LocalDevVPN and wait for it to finish connecting.": "이 화면에서 진행되지 않으면 LocalDevVPN을 열고 연결이 완료될 때까지 기다리십시오.",
-  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "비활성화하면 WLAN 대신 Wi-Fi 항목이 표시될 수 있습니다. 적용하려면 기기를 재시동하십시오."
+  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "비활성화하면 WLAN 대신 Wi-Fi 항목이 표시될 수 있습니다. 적용하려면 기기를 재시동하십시오.",
+  "Remove CH/A Restriction": "CH/A 제한 해제",
+  "May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required.": "Siri AI / Apple Intelligence 강제 활성화 및 eSIM 추가 제한 해제를 시도합니다. 재시동이 필요합니다.",
+  "Access Route": "접근 경로",
+  "Active": "활성",
+  "Exploit Route": "취약점 경로",
+  "Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used.": "자동은 이 OS에서 작동하는 경로를 선택하고 필요 시 대체합니다. 수동 모드는 선택한 취약점만 사용합니다. 로그 항목에는 실제로 사용된 취약점이 표시됩니다."
 }

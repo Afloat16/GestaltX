@@ -18,7 +18,7 @@ iPhone と iPad 向けの MobileGestalt エディターです。開発者は [hu
 | カテゴリ | プリセットとツール |
 | --- | --- |
 | ディスプレイ | Dynamic Island の機能とレイアウト、常時表示ディスプレイ (Always-On Display)、AOD Vibrancy、高輝度 AOD、AOD フリップブック、HDR 写真表示、壁紙の視差効果、Liquid Glass の低電力レンダリング、実験的な PWM および DisplayPort フラグ |
-| デバイス | モデル名、起動/シャットダウン音、充電上限、タップしてスリープ解除、カメラコントロールの設定、アクションボタンの設定、衝突事故検出 SOS、Audio Mix、空間 FaceTime オーディオ |
+| デバイス | モデル名、起動/シャットダウン音、充電上限、タップしてスリープ解除、カメラコントロールの設定、アクションボタンの設定、衝突事故検出 SOS、Audio Mix、空間 FaceTime オーディオ、CH/A 制限の解除（green-tea / not-green-tea キャッシュフラグ。Siri AI / Apple Intelligence の強制有効化や eSIM 追加制限の解除を試行） |
 | iPad | Apple Pencil の設定、ステージマネージャの機能、iPad アプリの互換性 |
 | インテリジェンス | 独立した地域コードのオプション、Apple Intelligence の機能フラグ、オンデバイス Siri、Audio Intelligence、Personal Translator、写真のクリーンアップ、手書き合成 (Handwriting Synthesis)、常時待ち受けの Hey Siri、および中国本土モデルのデバイスで有効化を試みるための販売地域オプション |
 | 詳細 | Apple 社内向けの機能フラグ、有効化時に個別の確認が必要なシステム全体の InternalBuild フラグ、内部設定バンドル、Security Research Device フラグ |

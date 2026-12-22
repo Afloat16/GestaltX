@@ -18,7 +18,7 @@ iPhone과 iPad용 MobileGestalt 편집기입니다. [huamidev](https://github.co
 | 분류 | 프리셋과 도구 |
 | --- | --- |
 | 디스플레이 | Dynamic Island 지원 여부 및 레이아웃, 상시표시형 디스플레이(AOD), AOD 색상 선명도, 고휘도 AOD, AOD 플립북, HDR 사진 표시, 배경화면 시차 효과, Liquid Glass 저전력 렌더링, 실험적인 PWM·DisplayPort 플래그 |
-| 기기 | 모델명, 전원 켬 및 끔 사운드, 충전 한도, 탭하여 깨우기, 카메라 컨트롤 설정, 동작 버튼 설정, 충돌 감지, 오디오 믹스, FaceTime 공간 음향 |
+| 기기 | 모델명, 전원 켬 및 끔 사운드, 충전 한도, 탭하여 깨우기, 카메라 컨트롤 설정, 동작 버튼 설정, 충돌 감지, 오디오 믹스, FaceTime 공간 음향, CH/A 제한 해제(green-tea / not-green-tea 캐시 플래그, Siri AI / Apple Intelligence 강제 활성화 및 eSIM 추가 제한 해제 시도) |
 | iPad | Apple Pencil 설정, 스테이지 매니저 지원 여부, iPad 앱 호환성 |
 | 인텔리전스 | 판매 지역과 별도로 설정하는 지역 코드, Apple Intelligence 기능, 온디바이스 Siri, 오디오 인텔리전스, 개인 번역기, 사진 클린업, 손글씨 합성, 항상 'Siri' 듣기, 중국 본토 기기의 AI 활성화를 시도하는 판매 지역 옵션 |
 | 고급 | Apple 내부 기능 플래그, 활성화 전 별도 확인을 거치는 시스템 전체 InternalBuild 플래그, 내부 설정 번들, 보안 리서치 기기 플래그 |

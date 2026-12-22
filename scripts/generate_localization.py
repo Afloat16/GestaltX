@@ -369,7 +369,12 @@ Open GestaltX to confirm importing the plist.	请打开 GestaltX 确认导入 pl
 This device's identity could not be verified. Read MobileGestalt on this device and try sharing again.	无法核验本机身份，请先读取本机 MobileGestalt 后重新分享。
 This plist belongs to another device and cannot be imported.	此 plist 的设备标识与本机不符，无法导入。
 This plist does not contain enough device identifiers to verify ownership.	此 plist 缺少足够的设备标识，无法确认属于本机。
-Additional Options	附加选项
+Remove CH/A Restriction	解除 CH/A 限制
+May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required.	可尝试强开 Siri AI / Apple Intelligence、解除添加 eSIM 限制，需重启生效。
+Access Route	访问路由
+Active	当前
+Exploit Route	漏洞路由
+Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used.	自动模式会选择当前系统可用的路由，并在需要时回退。手动模式只使用所选漏洞。日志会按实际使用的漏洞打标签。
 MG Control	MG 控制
 Read MobileGestalt in Tools, or share this device's plist to GestaltX.	在工具中读取 MobileGestalt，或将本机 plist 分享到 GestaltX。
 This plist has been verified for this device. Import it?	已核验此 plist 属于本机，是否导入？

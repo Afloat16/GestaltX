@@ -10,9 +10,9 @@
 
 - hotd0g/Splork 访问后端与统一的 MobileGestalt cache 路由：iOS 26.0–27.2 使用 legacy App Group 查询，iOS 27.3+ 使用 hotd0g 父目录授权 + 单组 race。
 - 关于页新增路由选择：Auto、splork、worse_query，并按实际使用的漏洞打日志标签（`[splork]`、`[worse_query]`、`[mgcache]`）。
-- 应用与文档支持范围更新为 iOS 26.0–27.4 Beta。
-- 关于页 Special Thanks 新增 Splork（huami1314 与 lostfnm 的 hotd0g fork）。
-- 「附加选项」预设更名为 **解除 CH/A 限制**。
+- 应用、兼容性页面与文档的支持范围更新为 **iOS 26.0 – 27.4 Beta**。
+- 关于页 Special Thanks 与 Credits & Licenses 新增 Splork（huami1314 与 lostfnm 的 hotd0g fork）及 hotd0g 署名。
+- **解除 CH/A 限制** 预设（原「附加选项」）修改 green-tea / not-green-tea 缓存标志，可用于尝试强开 Siri AI / Apple Intelligence 与解除添加 eSIM 限制；实际可用性取决于机型、系统版本及 Apple 服务。
 
 ### 调整
 

@@ -99,6 +99,8 @@ struct CreditsView: View {
                 NavigationLink { LicenseTextView(name: "GestaltX-GPL-3.0", title: "GNU GPL v3") } label: { Text("GNU GPL v3") }
             }
             Section(L("Credits")) {
+                credit("hotd0g", author: "lostfnm · Simon Münch", url: "https://github.com/lostfnm/hotd0g")
+                credit("Splork", author: "huami1314 · lostfnm", url: "https://github.com/huami1314/splork")
                 credit("NeoSpring", author: "rooootdev · neonmodder123 · skadz108", url: "https://github.com/rooootdev/neospring")
                 credit("Ketamine", author: "Nouvborne", url: "https://github.com/Nouvborne/Ketamine")
                 credit("MGKeys", author: "PoomSmart", url: "https://github.com/PoomSmart/MGKeys")

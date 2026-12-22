@@ -365,7 +365,6 @@
   "This device's identity could not be verified. Read MobileGestalt on this device and try sharing again.": "Bu cihazın kimliği doğrulanamadı. Bu cihazda MobileGestalt'ı okuyun ve paylaşmayı yeniden deneyin.",
   "This plist belongs to another device and cannot be imported.": "Bu plist başka bir cihaza ait ve içe aktarılamaz.",
   "This plist does not contain enough device identifiers to verify ownership.": "Bu plist, sahipliği doğrulamak için yeterli cihaz tanımlayıcısı içermiyor.",
-  "Additional Options": "Ek Seçenekler",
   "MG Control": "MG Control",
   "Read MobileGestalt in Tools, or share this device's plist to GestaltX.": "Araçlar'da MobileGestalt'ı okuyun veya bu cihazın plist'ini GestaltX'e paylaşın.",
   "This plist has been verified for this device. Import it?": "Bu plist bu cihaz için doğrulandı. İçe aktarılsın mı?",
@@ -518,5 +517,11 @@
   "Don't Ask Again": "Bir Daha Sorma",
   "Cannot reach the device console. Open LocalDevVPN, wait for it to connect, then try again.": "Cihaz konsoluna ulaşılamıyor. LocalDevVPN'i açın, bağlanmasını bekleyin, sonra tekrar deneyin.",
   "If this stays here, open LocalDevVPN and wait for it to finish connecting.": "Bu görünüm burada kalırsa LocalDevVPN'i açın ve bağlanmasının bitmesini bekleyin.",
-  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "Bunu devre dışı bırakmak WLAN yerine Wi-Fi ibaresini gösterebilir ve bazı ağ seçeneklerini değiştirebilir. Uygulamak için cihazı yeniden başlatın."
+  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "Bunu devre dışı bırakmak WLAN yerine Wi-Fi ibaresini gösterebilir ve bazı ağ seçeneklerini değiştirebilir. Uygulamak için cihazı yeniden başlatın.",
+  "Remove CH/A Restriction": "CH/A Kısıtlamasını Kaldır",
+  "May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required.": "Siri AI / Apple Intelligence'ı etkinleştirmeyi ve eSIM ekleme sınırını kaldırmayı deneyebilir; yeniden başlatma gerekir.",
+  "Access Route": "Erişim Yolu",
+  "Active": "Etkin",
+  "Exploit Route": "Sömürü Yolu",
+  "Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used.": "Otomatik, bu OS'te çalışan yolu seçer ve gerektiğinde yedeğe döner. Manuel modlar yalnızca seçilen sömürüyü kullanır. Günlük girişleri gerçekte kullanılan sömürüyle etiketlenir."
 }

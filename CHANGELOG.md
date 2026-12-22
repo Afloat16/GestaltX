@@ -10,9 +10,9 @@ Build `12222100`.
 
 - hotd0g/Splork access backend and unified MobileGestalt cache route: legacy App Group query on iOS 26.0–27.2, hotd0g parent grant + single-group race on iOS 27.3+.
 - Oracle-free route selection in About: Auto, splork, and worse_query, with per-route log tags (`[splork]`, `[worse_query]`, `[mgcache]`).
-- iOS 26.0 through 27.4 Beta compatibility support in the app and documentation.
-- Splork (hotd0g fork by huami1314 & lostfnm) credited in About.
-- Additional Options preset relabelled as **Remove CH/A Restriction**.
+- Support range updated to **iOS 26.0 – 27.4 Beta** across the app, compatibility view and documentation.
+- Splork (hotd0g fork by huami1314 & lostfnm) and hotd0g credited in About and Credits & Licenses.
+- **Remove CH/A Restriction** preset (formerly Additional Options) sets the green-tea / not-green-tea cache flags; it can be used to attempt force-enabling Siri AI / Apple Intelligence and removing eSIM addition limits on CH/A devices (availability depends on model, OS and Apple services).
 
 ### Changed
 

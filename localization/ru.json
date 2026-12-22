@@ -302,7 +302,6 @@
   "This device's identity could not be verified. Read MobileGestalt on this device and try sharing again.": "Не удалось проверить идентификаторы устройства. Считайте MobileGestalt на этом устройстве и отправьте файл повторно.",
   "This plist belongs to another device and cannot be imported.": "Идентификаторы в plist не совпадают с этим устройством. Импорт невозможен.",
   "This plist does not contain enough device identifiers to verify ownership.": "В plist недостаточно идентификаторов для проверки принадлежности устройству.",
-  "Additional Options": "Дополнительные параметры",
   "MG Control": "Управление MG",
   "Read MobileGestalt in Tools, or share this device's plist to GestaltX.": "Считайте MobileGestalt в разделе инструментов или отправьте plist этого устройства в GestaltX.",
   "This plist has been verified for this device. Import it?": "Этот plist проверен для данного устройства. Импортировать?",
@@ -518,5 +517,11 @@
   "Don't Ask Again": "Больше не спрашивать",
   "Cannot reach the device console. Open LocalDevVPN, wait for it to connect, then try again.": "Не удаётся подключиться к консоли устройства. Откройте LocalDevVPN, дождитесь подключения и повторите попытку.",
   "If this stays here, open LocalDevVPN and wait for it to finish connecting.": "Если экран не меняется, откройте LocalDevVPN и дождитесь завершения подключения.",
-  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "Отключение может изменить название на Wi-Fi и повлиять на некоторые параметры сети. Для применения перезагрузите устройство."
+  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "Отключение может изменить название на Wi-Fi и повлиять на некоторые параметры сети. Для применения перезагрузите устройство.",
+  "Remove CH/A Restriction": "Снять ограничение CH/A",
+  "May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required.": "Может включить Siri AI / Apple Intelligence и снять ограничение на добавление eSIM; требуется перезагрузка.",
+  "Access Route": "Маршрут доступа",
+  "Active": "Активно",
+  "Exploit Route": "Маршрут эксплойта",
+  "Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used.": "Автоматически выбирает работающий на этой ОС маршрут и при необходимости переключается на резервный. Ручные режимы используют только выбранный эксплойт. Записи журнала помечаются фактически использованным эксплойтом."
 }

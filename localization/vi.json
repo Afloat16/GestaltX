@@ -302,7 +302,6 @@
   "This device's identity could not be verified. Read MobileGestalt on this device and try sharing again.": "Không thể xác minh danh tính thiết bị này. Đọc MobileGestalt trên thiết bị này rồi chia sẻ lại.",
   "This plist belongs to another device and cannot be imported.": "Mã định danh trong plist không khớp thiết bị này nên không thể nhập.",
   "This plist does not contain enough device identifiers to verify ownership.": "Plist không có đủ mã định danh để xác minh thuộc thiết bị này.",
-  "Additional Options": "Tùy chọn bổ sung",
   "MG Control": "Điều khiển MG",
   "Read MobileGestalt in Tools, or share this device's plist to GestaltX.": "Đọc MobileGestalt trong Công cụ hoặc chia sẻ plist của thiết bị này đến GestaltX.",
   "This plist has been verified for this device. Import it?": "Plist đã được xác minh cho thiết bị này. Nhập tệp?",
@@ -518,5 +517,11 @@
   "Don't Ask Again": "Không hỏi lại",
   "Cannot reach the device console. Open LocalDevVPN, wait for it to connect, then try again.": "Không thể kết nối với bảng điều khiển thiết bị. Hãy mở LocalDevVPN, đợi kết nối rồi thử lại.",
   "If this stays here, open LocalDevVPN and wait for it to finish connecting.": "Nếu màn hình đứng ở đây, hãy mở LocalDevVPN và đợi kết nối hoàn tất.",
-  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "Tắt có thể đổi tên hiển thị thành Wi-Fi và thay đổi một số tùy chọn mạng. Khởi động lại để áp dụng."
+  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "Tắt có thể đổi tên hiển thị thành Wi-Fi và thay đổi một số tùy chọn mạng. Khởi động lại để áp dụng.",
+  "Remove CH/A Restriction": "Gỡ giới hạn CH/A",
+  "May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required.": "Có thể bật Siri AI / Apple Intelligence và gỡ giới hạn thêm eSIM; cần khởi động lại.",
+  "Access Route": "Tuyến truy cập",
+  "Active": "Đang dùng",
+  "Exploit Route": "Tuyến khai thác",
+  "Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used.": "Tự động chọn tuyến hoạt động trên HĐH này và chuyển dự phòng khi cần. Chế độ thủ công chỉ dùng khai thác đã chọn. Mục nhật ký được gắn thẻ khai thác thực tế đã dùng."
 }

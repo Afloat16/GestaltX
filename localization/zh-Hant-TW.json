@@ -302,7 +302,6 @@
   "This device's identity could not be verified. Read MobileGestalt on this device and try sharing again.": "無法核驗本機身分，請先讀取本機 MobileGestalt 後重新分享。",
   "This plist belongs to another device and cannot be imported.": "此 plist 的裝置識別資訊與本機不符，無法匯入。",
   "This plist does not contain enough device identifiers to verify ownership.": "此 plist 缺少足夠的裝置識別資訊，無法確認屬於本機。",
-  "Additional Options": "附加選項",
   "MG Control": "MG 控制",
   "Read MobileGestalt in Tools, or share this device's plist to GestaltX.": "在工具中讀取 MobileGestalt，或將本機 plist 分享至 GestaltX。",
   "This plist has been verified for this device. Import it?": "已核驗此 plist 屬於本機，是否匯入？",
@@ -518,5 +517,11 @@
   "Don't Ask Again": "不再提醒",
   "Cannot reach the device console. Open LocalDevVPN, wait for it to connect, then try again.": "無法連線至裝置主控台。請開啟 LocalDevVPN，等它連線成功後再試。",
   "If this stays here, open LocalDevVPN and wait for it to finish connecting.": "如果一直停在這裡，請開啟 LocalDevVPN，等它連線完成。",
-  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "關閉後可顯示為 Wi-Fi，部分連網選項可能隨之變更。重新啟動後生效。"
+  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "關閉後可顯示為 Wi-Fi，部分連網選項可能隨之變更。重新啟動後生效。",
+  "Remove CH/A Restriction": "解除 CH/A 限制",
+  "May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required.": "可嘗試強開 Siri AI / Apple Intelligence、解除添加 eSIM 限制，需重新啟動生效。",
+  "Access Route": "存取路徑",
+  "Active": "目前",
+  "Exploit Route": "漏洞路徑",
+  "Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used.": "自動模式會選擇目前系統可用的路由，並在需要時回退。手動模式只使用所選漏洞。日誌會依實際使用的漏洞加上標籤。"
 }

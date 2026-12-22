@@ -596,7 +596,7 @@ struct AdditionalOptionsRow: View {
         switch support {
         case .success:
             VStack(alignment: .leading, spacing: 8) {
-                Picker(L("Additional Options"), selection: Binding(
+                Picker(L("Remove CH/A Restriction"), selection: Binding(
                     get: { model.cacheOptionChoice },
                     set: { model.stageCacheOption($0) }
                 )) {
@@ -606,7 +606,7 @@ struct AdditionalOptionsRow: View {
                 }
                 .pickerStyle(.menu)
                 .accessibilityIdentifier("cache-option-choice")
-                Text(L("Some changes require a device restart."))
+                Text(L("May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required."))
                     .font(.caption).foregroundStyle(.secondary)
                 HStack(alignment: .firstTextBaseline) {
                     Spacer(minLength: 8)
@@ -618,7 +618,7 @@ struct AdditionalOptionsRow: View {
             }
         case .failure(let error):
             VStack(alignment: .leading, spacing: 4) {
-                LabeledContent(L("Additional Options")) { Text(L("Unsupported")).foregroundStyle(.secondary) }
+                LabeledContent(L("Remove CH/A Restriction")) { Text(L("Unsupported")).foregroundStyle(.secondary) }
                 Text(error.localizedDescription).font(.caption).foregroundStyle(.secondary)
             }
         }

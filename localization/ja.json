@@ -302,7 +302,6 @@
   "This device's identity could not be verified. Read MobileGestalt on this device and try sharing again.": "このデバイスのIDを検証できませんでした。このデバイスでMobileGestaltを読み取り、もう一度共有してください。",
   "This plist belongs to another device and cannot be imported.": "このplistは別のデバイスのもので、読み込めません。",
   "This plist does not contain enough device identifiers to verify ownership.": "このplistには所有権を確認するためのデバイス識別子が十分に含まれていません。",
-  "Additional Options": "その他のオプション",
   "MG Control": "MGコントロール",
   "Read MobileGestalt in Tools, or share this device's plist to GestaltX.": "ツールでMobileGestaltを読み取るか、このデバイスのplistをGestaltXに共有してください。",
   "This plist has been verified for this device. Import it?": "このplistはこのデバイス用に検証済みです。読み込みますか？",
@@ -518,5 +517,11 @@
   "Don't Ask Again": "今後表示しない",
   "Cannot reach the device console. Open LocalDevVPN, wait for it to connect, then try again.": "デバイスコンソールに接続できません。LocalDevVPN を開いて接続を待ち、もう一度お試しください。",
   "If this stays here, open LocalDevVPN and wait for it to finish connecting.": "ここから進まない場合は、LocalDevVPN を開いて接続が完了するまで待ってください。",
-  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "無効にするとWi-Fi表記や一部の通信設定が変わる場合があります。反映するには再起動してください。"
+  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "無効にするとWi-Fi表記や一部の通信設定が変わる場合があります。反映するには再起動してください。",
+  "Remove CH/A Restriction": "CH/A 制限を解除",
+  "May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required.": "Siri AI / Apple Intelligence の強制有効化や eSIM 追加制限の解除を試みます。再起動が必要です。",
+  "Access Route": "アクセス経路",
+  "Active": "有効",
+  "Exploit Route": "エクスプロイト経路",
+  "Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used.": "自動はこの OS で動作する経路を選び、必要に応じてフォールバックします。手動モードは選択したエクスプロイトのみを使用します。ログには実際に使用されたエクスプロイトのタグが付きます。"
 }

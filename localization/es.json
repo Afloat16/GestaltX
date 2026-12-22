@@ -302,7 +302,6 @@
   "This device's identity could not be verified. Read MobileGestalt on this device and try sharing again.": "No se pudo verificar la identidad de este dispositivo. Lee MobileGestalt en este dispositivo e intenta compartir de nuevo.",
   "This plist belongs to another device and cannot be imported.": "Este plist pertenece a otro dispositivo y no se puede importar.",
   "This plist does not contain enough device identifiers to verify ownership.": "Este plist no contiene suficientes identificadores de dispositivo para verificar su pertenencia.",
-  "Additional Options": "Opciones adicionales",
   "MG Control": "Control de MG",
   "Read MobileGestalt in Tools, or share this device's plist to GestaltX.": "Lee MobileGestalt en Herramientas o comparte el plist de este dispositivo con GestaltX.",
   "This plist has been verified for this device. Import it?": "Este plist ha sido verificado para este dispositivo. ¿Deseas importarlo?",
@@ -518,5 +517,11 @@
   "Don't Ask Again": "No volver a preguntar",
   "Cannot reach the device console. Open LocalDevVPN, wait for it to connect, then try again.": "No se puede conectar con la consola del dispositivo. Abre LocalDevVPN, espera a que conecte y vuelve a intentarlo.",
   "If this stays here, open LocalDevVPN and wait for it to finish connecting.": "Si se queda aquí, abre LocalDevVPN y espera a que termine de conectar.",
-  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "Al desactivarlo, puede mostrarse Wi-Fi y cambiar algunas opciones de red. Reinicia el dispositivo para aplicar los cambios."
+  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "Al desactivarlo, puede mostrarse Wi-Fi y cambiar algunas opciones de red. Reinicia el dispositivo para aplicar los cambios.",
+  "Remove CH/A Restriction": "Eliminar la restricción CH/A",
+  "May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required.": "Puede habilitar Siri AI / Apple Intelligence y eliminar el límite para añadir eSIM; requiere reiniciar.",
+  "Access Route": "Ruta de acceso",
+  "Active": "Activo",
+  "Exploit Route": "Ruta de exploit",
+  "Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used.": "Automático elige la ruta que funciona en este sistema y recurre a otra si es necesario. Los modos manuales usan solo el exploit seleccionado. Las entradas del registro se etiquetan con el exploit realmente usado."
 }

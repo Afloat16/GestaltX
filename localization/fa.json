@@ -302,7 +302,6 @@
   "This device's identity could not be verified. Read MobileGestalt on this device and try sharing again.": "هویت این دستگاه تأیید نشد. ابتدا MobileGestalt را روی همین دستگاه بخوانید و دوباره فایل را به اشتراک بگذارید.",
   "This plist belongs to another device and cannot be imported.": "شناسه‌های این plist با دستگاه فعلی مطابقت ندارند و فایل قابل وارد کردن نیست.",
   "This plist does not contain enough device identifiers to verify ownership.": "این plist شناسه‌های کافی برای تأیید تعلق به دستگاه فعلی ندارد.",
-  "Additional Options": "گزینه‌های بیشتر",
   "MG Control": "کنترل MG",
   "Read MobileGestalt in Tools, or share this device's plist to GestaltX.": "MobileGestalt را در ابزارها بخوانید یا plist همین دستگاه را با GestaltX به اشتراک بگذارید.",
   "This plist has been verified for this device. Import it?": "این plist برای همین دستگاه تأیید شده است. فایل وارد شود؟",
@@ -518,5 +517,11 @@
   "Don't Ask Again": "دیگر نپرس",
   "Cannot reach the device console. Open LocalDevVPN, wait for it to connect, then try again.": "اتصال به کنسول دستگاه ممکن نیست. LocalDevVPN را باز کنید، منتظر اتصال بمانید و دوباره تلاش کنید.",
   "If this stays here, open LocalDevVPN and wait for it to finish connecting.": "اگر همین‌جا ماند، LocalDevVPN را باز کنید و منتظر تکمیل اتصال بمانید.",
-  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "با غیرفعال کردن، ممکن است نام Wi-Fi نمایش داده شود و برخی گزینه‌های شبکه تغییر کنند. برای اعمال، دستگاه را راه‌اندازی مجدد کنید."
+  "Disabling may show a Wi-Fi entry instead of WLAN. Restart to apply.": "با غیرفعال کردن، ممکن است نام Wi-Fi نمایش داده شود و برخی گزینه‌های شبکه تغییر کنند. برای اعمال، دستگاه را راه‌اندازی مجدد کنید.",
+  "Remove CH/A Restriction": "حذف محدودیت CH/A",
+  "May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required.": "ممکن است Siri AI / Apple Intelligence را فعال و محدودیت افزودن eSIM را حذف کند؛ راه‌اندازی مجدد لازم است.",
+  "Access Route": "مسیر دسترسی",
+  "Active": "فعال",
+  "Exploit Route": "مسیر اکسپلویت",
+  "Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used.": "حالت خودکار مسیری را که در این سیستم‌عامل کار می‌کند انتخاب می‌کند و در صورت نیاز به گزینه دیگر برمی‌گردد. حالت‌های دستی فقط از اکسپلویت انتخاب‌شده استفاده می‌کنند. ورودی‌های گزارش با اکسپلویت واقعی مورد استفاده برچسب‌گذاری می‌شوند."
 }

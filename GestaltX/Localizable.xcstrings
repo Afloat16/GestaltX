@@ -36,7 +36,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "확장자를 포함한 알림 소리의 정확한 파일 이름을 입력하세요."
+            "value": "확장자를 포함한 알림음의 정확한 파일 이름을 입력하십시오."
           }
         },
         "ru": {
@@ -106,7 +106,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "같은 이름의 파일이 이미 있습니다. 목록에서 선택하여 교체하세요."
+            "value": "같은 이름의 파일이 이미 있습니다. 목록에서 선택하여 교체하십시오."
           }
         },
         "ru": {
@@ -246,7 +246,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "목록의 모든 소리가 현재 알림 소리는 아닙니다. 먼저 들어 보고 확인한 후 교체하세요."
+            "value": "목록에 표시된 사운드 중에는 현재 알림음이 아닌 것도 있습니다. 교체하기 전에 미리 재생해 보십시오."
           }
         },
         "ru": {
@@ -456,7 +456,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "알림 소리를 찾을 수 없음"
+            "value": "알림음 없음"
           }
         },
         "ru": {
@@ -876,7 +876,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "30초 미만, 32MB 미만의 알림 오디오를 선택하세요."
+            "value": "30초 미만, 32MB 미만의 알림 오디오를 선택하십시오."
           }
         },
         "ru": {
@@ -1016,7 +1016,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 형식은 변환할 수 없습니다. 형식, 샘플률, 채널 수가 같은 오디오를 가져오세요."
+            "value": "이 형식은 변환할 수 없습니다. 형식, 샘플률, 채널 수가 같은 오디오를 가져오십시오."
           }
         },
         "ru": {
@@ -1156,7 +1156,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "원본 백업이 유효하지 않거나 다른 파일의 백업입니다. 변경하지 않고 보관했습니다."
+            "value": "원본 백업이 유효하지 않거나 다른 파일의 백업입니다. 기존 백업은 변경되지 않았습니다."
           }
         },
         "ru": {
@@ -1296,7 +1296,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "설정에서 GestaltX의 사진 추가를 허용한 후 다시 시도하세요."
+            "value": "설정에서 GestaltX의 사진 추가 권한을 허용한 후 다시 시도하십시오."
           }
         },
         "ru": {
@@ -1716,7 +1716,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "앱이 열릴 때 잠깐 표시됩니다. 적용 전에 선택한 앱을 닫으세요."
+            "value": "앱이 실행될 때 잠시 표시됩니다. 적용하기 전에 선택한 앱을 종료해야 합니다."
           }
         },
         "ru": {
@@ -1926,7 +1926,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "시작 이미지를 저장했습니다. 앱을 닫았다가 다시 열어 확인하세요."
+            "value": "시작 이미지를 저장했습니다. 앱을 종료 후 다시 실행하여 확인하십시오."
           }
         },
         "ru": {
@@ -1996,7 +1996,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "복원했습니다. iOS가 다시 생성한 시작 이미지는 유지했습니다."
+            "value": "복원되었습니다. iOS가 다시 생성한 시작 이미지는 변경하지 않고 그대로 유지되었습니다."
           }
         },
         "ru": {
@@ -2066,7 +2066,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "시작 이미지를 찾지 못했습니다. 앱을 한 번 열고 닫은 후 다시 읽으세요."
+            "value": "시작 이미지를 찾지 못했습니다. 앱을 실행했다가 종료한 후 이미지를 다시 읽으십시오."
           }
         },
         "ru": {
@@ -2206,7 +2206,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 이미지를 사용할 수 없습니다. 다른 이미지를 선택하세요."
+            "value": "이 이미지를 사용할 수 없습니다. 다른 이미지를 선택하십시오."
           }
         },
         "ru": {
@@ -2346,7 +2346,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "한 번에 파일 하나만 공유하세요."
+            "value": "파일은 한 번에 하나씩만 공유할 수 있습니다."
           }
         },
         "ru": {
@@ -2416,7 +2416,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "MobileGestalt plist 또는 배경화면 팩을 선택하세요."
+            "value": "MobileGestalt plist 또는 배경화면 팩을 선택하십시오."
           }
         },
         "ru": {
@@ -2486,7 +2486,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "GestaltX를 열어 배경화면 팩 가져오기를 확인하세요."
+            "value": "배경화면 팩 가져오기를 확인하려면 GestaltX를 실행하십시오."
           }
         },
         "ru": {
@@ -2556,7 +2556,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 배경화면 팩을 가져올까요? 배경화면 설정에 추가됩니다."
+            "value": "이 배경화면 팩을 가져오겠습니까? 배경화면 설정에 추가됩니다."
           }
         },
         "ru": {
@@ -2626,7 +2626,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "공유된 파일이 대기 중입니다. 현재 변경 사항을 저장하거나 취소한 후 가져오세요."
+            "value": "공유된 파일이 대기 중입니다. 현재 변경 사항을 저장하거나 취소한 후 가져올 수 있습니다."
           }
         },
         "ru": {
@@ -2696,7 +2696,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": ".tendies 또는 .zip 배경화면 팩을 가져오거나 GestaltX로 공유하세요."
+            "value": ".tendies 또는 .zip 배경화면 팩을 가져오거나 GestaltX로 공유할 수 있습니다."
           }
         },
         "ru": {
@@ -3186,7 +3186,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 배경화면 팩을 삭제할까요?"
+            "value": "이 배경화면 팩을 삭제하겠습니까?"
           }
         },
         "ru": {
@@ -3256,7 +3256,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "일부 파일을 복원하지 못했습니다. 백업은 보관됩니다."
+            "value": "일부 파일을 복원하지 못했습니다. 기존 백업은 그대로 유지됩니다."
           }
         },
         "ru": {
@@ -3396,7 +3396,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "앱을 열지 못했습니다. 직접 열어 주세요."
+            "value": "앱을 실행하지 못했습니다. 직접 실행하십시오."
           }
         },
         "ru": {
@@ -3606,7 +3606,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "기기 컨테이너를 찾지 못했습니다. 다시 읽어 주세요."
+            "value": "기기 컨테이너를 찾을 수 없습니다. 기기 데이터를 다시 읽으십시오."
           }
         },
         "ru": {
@@ -3676,7 +3676,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "파일이 변경되었습니다. 적용 전에 다시 읽어 주세요."
+            "value": "파일이 변경되었습니다. 적용하기 전에 파일을 다시 읽으십시오."
           }
         },
         "ru": {
@@ -3746,7 +3746,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "원본 파일을 백업하지 못했습니다."
+            "value": "원본 파일을 백업할 수 없습니다."
           }
         },
         "ru": {
@@ -4026,7 +4026,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "배경화면을 추가했습니다. 갤러리에서 선택하세요. 표시되지 않으면 PosterBoard를 다시 시작하거나 리스프링하세요."
+            "value": "추가된 배경화면을 배경화면 갤러리에서 선택하십시오. 만약 표시되지 않는다면 PosterBoard 다시 시작 또는 리스프링이 필요합니다."
           }
         },
         "ru": {
@@ -4306,7 +4306,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "비활성화하면 Wi-Fi로 표시되고 일부 네트워크 옵션이 변경될 수 있습니다. 적용하려면 기기를 재시동하세요."
+            "value": "비활성화하면 WLAN 대신 Wi-Fi 항목이 표시될 수 있습니다. 적용하려면 기기를 재시동하십시오."
           }
         },
         "ru": {
@@ -5356,7 +5356,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 소프트웨어는 어떠한 보증도 없이 제공됩니다. 사용하기 전에 포함된 라이선스를 읽어보십시오."
+            "value": "이 소프트웨어는 어떠한 보증도 없이 제공됩니다. 사용하기 전에 포함된 라이선스를 읽어 보십시오."
           }
         },
         "ru": {
@@ -8786,7 +8786,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "보관된 원본 값을 읽어오는 데 실패했습니다. 안전을 위해 시스템 파일은 전혀 변경되지 않았습니다."
+            "value": "보관된 원본 값을 읽어오는 데 실패했습니다. 시스템 파일은 전혀 변경되지 않았습니다."
           }
         },
         "ru": {
@@ -9066,7 +9066,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "시스템 plist의 기기 식별 필드는 변경할 수 없습니다. 이 필드를 편집하려면 로컬 파일을 여세요."
+            "value": "시스템 plist의 기기 식별 필드는 변경할 수 없습니다. 이 필드를 편집하려면 로컬 파일을 여십시오."
           }
         },
         "ru": {
@@ -13686,7 +13686,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 필드를 삭제하시겠습니까?"
+            "value": "이 필드를 삭제하겠습니까?"
           }
         },
         "ru": {
@@ -14876,7 +14876,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 변경 사항을 적용하시겠습니까?"
+            "value": "이 변경 사항을 적용하겠습니까?"
           }
         },
         "ru": {
@@ -16136,7 +16136,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "안전하게 원본 값으로 복원되었습니다."
+            "value": "원본 값으로 복원되었습니다."
           }
         },
         "ru": {
@@ -16206,7 +16206,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 백업을 복원하시겠습니까?"
+            "value": "이 백업을 복원하겠습니까?"
           }
         },
         "ru": {
@@ -16346,7 +16346,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 백업을 삭제하시겠습니까?"
+            "value": "이 백업을 삭제하겠습니까?"
           }
         },
         "ru": {
@@ -16626,7 +16626,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지금 리스프링하시겠습니까?"
+            "value": "지금 리스프링하겠습니까?"
           }
         },
         "ru": {
@@ -17606,7 +17606,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS 26 이상에서 저성능 렌더링 기능을 강제로 사용합니다."
+            "value": "iOS 26 이상에서 저전력 렌더링 기능을 강제로 사용합니다."
           }
         },
         "ru": {
@@ -21806,7 +21806,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "알 수 없는 오류로 인해 원본 파일을 복원할 수 없습니다."
+            "value": "원본 파일을 복원할 수 없습니다."
           }
         },
         "ru": {
@@ -25516,7 +25516,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 기기의 식별 정보를 교차 검증할 수 없습니다. 이 기기에서 먼저 MobileGestalt를 성공적으로 읽어들인 다음 다시 공유를 시도해 보십시오."
+            "value": "이 기기의 식별 정보를 교차 검증할 수 없습니다. 이 기기에서 먼저 MobileGestalt를 성공적으로 읽어 들인 다음 다시 공유를 시도해 보십시오."
           }
         },
         "ru": {
@@ -25691,7 +25691,7 @@
         }
       }
     },
-    "Additional Options": {
+    "Remove CH/A Restriction": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -25708,43 +25708,43 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opciones adicionales"
+            "value": "Eliminar la restricción CH/A"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "گزینه‌های بیشتر"
+            "value": "حذف محدودیت CH/A"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "その他のオプション"
+            "value": "CH/A 制限を解除"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "추가 옵션"
+            "value": "CH/A 제한 해제"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Дополнительные параметры"
+            "value": "Снять ограничение CH/A"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ek Seçenekler"
+            "value": "CH/A Kısıtlamasını Kaldır"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tùy chọn bổ sung"
+            "value": "Gỡ giới hạn CH/A"
           }
         },
         "zh-Hant-HK": {
@@ -25757,6 +25757,356 @@
           "stringUnit": {
             "state": "translated",
             "value": "解除 CH/A 限制"
+          }
+        }
+      }
+    },
+    "May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "May enable Siri AI / Apple Intelligence and remove eSIM addition limits; restart required."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可尝试强开 Siri AI / Apple Intelligence、解除添加 eSIM 限制，需重启生效。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puede habilitar Siri AI / Apple Intelligence y eliminar el límite para añadir eSIM; requiere reiniciar."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ممکن است Siri AI / Apple Intelligence را فعال و محدودیت افزودن eSIM را حذف کند؛ راه‌اندازی مجدد لازم است."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri AI / Apple Intelligence の強制有効化や eSIM 追加制限の解除を試みます。再起動が必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri AI / Apple Intelligence 강제 활성화 및 eSIM 추가 제한 해제를 시도합니다. 재시동이 필요합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Может включить Siri AI / Apple Intelligence и снять ограничение на добавление eSIM; требуется перезагрузка."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri AI / Apple Intelligence'ı etkinleştirmeyi ve eSIM ekleme sınırını kaldırmayı deneyebilir; yeniden başlatma gerekir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có thể bật Siri AI / Apple Intelligence và gỡ giới hạn thêm eSIM; cần khởi động lại."
+          }
+        },
+        "zh-Hant-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可嘗試強開 Siri AI / Apple Intelligence、解除添加 eSIM 限制，需重新啟動生效。"
+          }
+        },
+        "zh-Hant-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可嘗試強開 Siri AI / Apple Intelligence、解除添加 eSIM 限制，需重新啟動生效。"
+          }
+        }
+      }
+    },
+    "Access Route": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access Route"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "访问路由"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruta de acceso"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسیر دسترسی"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセス経路"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "접근 경로"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Маршрут доступа"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim Yolu"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuyến truy cập"
+          }
+        },
+        "zh-Hant-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存取路徑"
+          }
+        },
+        "zh-Hant-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存取路徑"
+          }
+        }
+      }
+    },
+    "Active": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activo"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فعال"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有効"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "활성"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Активно"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkin"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang dùng"
+          }
+        },
+        "zh-Hant-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前"
+          }
+        },
+        "zh-Hant-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前"
+          }
+        }
+      }
+    },
+    "Exploit Route": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exploit Route"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "漏洞路由"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruta de exploit"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسیر اکسپلویت"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エクスプロイト経路"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취약점 경로"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Маршрут эксплойта"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sömürü Yolu"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuyến khai thác"
+          }
+        },
+        "zh-Hant-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "漏洞路徑"
+          }
+        },
+        "zh-Hant-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "漏洞路徑"
+          }
+        }
+      }
+    },
+    "Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动模式会选择当前系统可用的路由，并在需要时回退。手动模式只使用所选漏洞。日志会按实际使用的漏洞打标签。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automático elige la ruta que funciona en este sistema y recurre a otra si es necesario. Los modos manuales usan solo el exploit seleccionado. Las entradas del registro se etiquetan con el exploit realmente usado."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حالت خودکار مسیری را که در این سیستم‌عامل کار می‌کند انتخاب می‌کند و در صورت نیاز به گزینه دیگر برمی‌گردد. حالت‌های دستی فقط از اکسپلویت انتخاب‌شده استفاده می‌کنند. ورودی‌های گزارش با اکسپلویت واقعی مورد استفاده برچسب‌گذاری می‌شوند."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動はこの OS で動作する経路を選び、必要に応じてフォールバックします。手動モードは選択したエクスプロイトのみを使用します。ログには実際に使用されたエクスプロイトのタグが付きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동은 이 OS에서 작동하는 경로를 선택하고 필요 시 대체합니다. 수동 모드는 선택한 취약점만 사용합니다. 로그 항목에는 실제로 사용된 취약점이 표시됩니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматически выбирает работающий на этой ОС маршрут и при необходимости переключается на резервный. Ручные режимы используют только выбранный эксплойт. Записи журнала помечаются фактически использованным эксплойтом."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik, bu OS'te çalışan yolu seçer ve gerektiğinde yedeğe döner. Manuel modlar yalnızca seçilen sömürüyü kullanır. Günlük girişleri gerçekte kullanılan sömürüyle etiketlenir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự động chọn tuyến hoạt động trên HĐH này và chuyển dự phòng khi cần. Chế độ thủ công chỉ dùng khai thác đã chọn. Mục nhật ký được gắn thẻ khai thác thực tế đã dùng."
+          }
+        },
+        "zh-Hant-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動模式會選擇目前系統可用的路由，並在需要時回退。手動模式只使用所選漏洞。日誌會依實際使用的漏洞加上標籤。"
+          }
+        },
+        "zh-Hant-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動模式會選擇目前系統可用的路由，並在需要時回退。手動模式只使用所選漏洞。日誌會依實際使用的漏洞加上標籤。"
           }
         }
       }
@@ -26076,7 +26426,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "기기 증명을 일시적으로 사용할 수 없습니다. 이 기기의 잠금을 해제한 후 다시 시도하세요."
+            "value": "기기 증명을 일시적으로 사용할 수 없습니다. 이 기기의 잠금을 해제한 후 다시 시도하십시오."
           }
         },
         "ru": {
@@ -30136,7 +30486,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "내부 빌드를 활성화할까요?"
+            "value": "내부 빌드를 활성화하겠습니까?"
           }
         },
         "ru": {
@@ -30766,7 +31116,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "쓰기 전에 원래 값을 저장합니다. 원래 없던 키는 복원 시 제거됩니다."
+            "value": "쓰기 전에 원래 값을 저장합니다. 되돌리기를 실행하면 원래 없던 키는 제거됩니다."
           }
         },
         "ru": {
@@ -30906,7 +31256,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "시스템 설정 파일이 유효한 사전 형식이 아닙니다. 작업을 중단했습니다."
+            "value": "시스템 설정 파일이 유효한 딕셔너리 형식이 아닙니다."
           }
         },
         "ru": {
@@ -30976,7 +31326,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "시스템 설정이 변경되었습니다. 적용하기 전에 다시 읽어 주세요."
+            "value": "시스템 설정이 변경되었습니다. 변경 사항을 적용하기 전에 최신 데이터를 다시 읽어 오십시오."
           }
         },
         "ru": {
@@ -31046,7 +31396,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "최대 256자의 한 줄 문구를 입력하세요."
+            "value": "줄바꿈 없는 최대 256자의 문구를 입력하십시오."
           }
         },
         "ru": {
@@ -31186,7 +31536,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "쓰기 후 시스템 설정을 확인할 수 없습니다."
+            "value": "쓰기 작업 후 시스템 설정을 검증할 수 없습니다."
           }
         },
         "ru": {
@@ -31256,7 +31606,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "일부 설정을 자동으로 복원하지 못했습니다. 다시 읽은 후 복원을 사용하세요."
+            "value": "일부 설정을 자동으로 복원하지 못했습니다. 다시 읽어 들인 후 '되돌리기'를 사용하십시오."
           }
         },
         "ru": {
@@ -31816,7 +32166,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "페어링 삭제"
+            "value": "페어링 해제"
           }
         },
         "ru": {
@@ -32516,7 +32866,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "기기에 이 코드를 입력해 페어링을 확인하세요."
+            "value": "기기에 이 코드를 입력하여 페어링을 승인하십시오."
           }
         },
         "ru": {
@@ -32796,7 +33146,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "‘설정 › 개인정보 보호 및 보안 › 개발자 모드 › 브로드캐스트 호스트와 페어링’에서 한 번 페어링하세요. 정확한 경로는 iOS 버전에 따라 다를 수 있습니다."
+            "value": "'설정 › 개인정보 보호 및 보안 › 개발자 모드 › 브로드캐스트 호스트와 페어링'에서 기기를 최초 1회 페어링하십시오. 정확한 메뉴 경로는 iOS 버전에 따라 다를 수 있습니다."
           }
         },
         "ru": {
@@ -32866,7 +33216,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "먼저 루프백 VPN(예: LocalDevVPN)을 켠 뒤 캡처를 시작하고 대상 앱에서 알림을 발생시키세요."
+            "value": "루프백 VPN(예: LocalDevVPN)을 먼저 켠 뒤 캡처를 시작하고 대상 앱에서 알림을 발생시키십시오."
           }
         },
         "ru": {
@@ -32936,7 +33286,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 파일 이름은 알림에서 캡처되었습니다. 같은 이름의 오디오를 추가하면 대체됩니다."
+            "value": "알림에서 캡처된 파일 이름입니다. 같은 이름의 오디오 파일을 추가하면 기존 알림음을 덮어씁니다."
           }
         },
         "ru": {
@@ -33006,7 +33356,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 앱의 Library/Sounds에 같은 이름의 오디오를 기록해 시스템이 번들 사운드 대신 그것을 사용하도록 합니다."
+            "value": "이 앱의 Library/Sounds 경로에 같은 이름의 오디오 파일을 저장하여 시스템이 기본 내장 사운드 대신 해당 오디오를 재생하도록 합니다."
           }
         },
         "ru": {
@@ -33076,7 +33426,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "원래 오디오 복원"
+            "value": "원본 오디오 복원"
           }
         },
         "ru": {
@@ -33356,7 +33706,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "확인 안 함"
+            "value": "미확인"
           }
         },
         "ru": {
@@ -33496,7 +33846,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "연결할 수 없음"
+            "value": "연결 불가"
           }
         },
         "ru": {
@@ -33566,7 +33916,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "루프백 VPN에 연결할 수 없습니다. LocalDevVPN을 열고 연결될 때까지 기다린 후 다시 시도하세요."
+            "value": "루프백 VPN에 연결할 수 없습니다. LocalDevVPN을 실행하고 연결될 때까지 기다린 후 다시 시도하십시오."
           }
         },
         "ru": {
@@ -33636,7 +33986,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "저장된 페어링 파일이 없습니다. 캡처하기 전에 이 iPhone을 다시 페어링하세요."
+            "value": "저장된 페어링 파일이 없습니다. 캡처하기 전에 이 iPhone을 다시 페어링하십시오."
           }
         },
         "ru": {
@@ -33846,7 +34196,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "App 오디오 라이브러리"
+            "value": "앱 오디오 라이브러리"
           }
         },
         "ru": {
@@ -33916,7 +34266,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "알림음 또는 오디오 파일이 있는 App"
+            "value": "알림음 또는 오디오 파일이 있는 앱"
           }
         },
         "ru": {
@@ -34056,7 +34406,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "페어링이 진행 중입니다. 도구 → 기기 페어링에서 완료하세요."
+            "value": "페어링이 진행 중입니다. 도구 → 기기 페어링에서 완료하십시오."
           }
         },
         "ru": {
@@ -34266,7 +34616,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "캡처한 App"
+            "value": "캡처한 앱"
           }
         },
         "ru": {
@@ -34406,7 +34756,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 사운드의 원본 백업을 찾을 수 없습니다. 마지막 편집 후 App이 파일을 교체했을 수 있습니다."
+            "value": "이 사운드의 저장된 원본을 찾을 수 없습니다. 마지막 편집 후 앱이 파일을 교체했을 수 있습니다."
           }
         },
         "ru": {
@@ -34476,7 +34826,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "캡처하기 전에 한 번 페어링하세요."
+            "value": "캡처하기 전에 먼저 페어링하십시오."
           }
         },
         "ru": {
@@ -34826,7 +35176,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 iPhone을 한 번 페어링"
+            "value": "이 iPhone 최초 1회 페어링"
           }
         },
         "ru": {
@@ -34896,7 +35246,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "GestaltX와 페어링을 탭하세요"
+            "value": "'GestaltX와 페어링'을 탭하십시오"
           }
         },
         "ru": {
@@ -34966,7 +35316,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "아래, Dynamic Island 또는 알림에 표시되는 6자리 코드를 입력하세요"
+            "value": "아래 화면, Dynamic Island 또는 알림에 표시된 6자리 코드를 입력하십시오"
           }
         },
         "ru": {
@@ -35036,7 +35386,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "페어링 코드는 여기, Dynamic Island 및 알림에 표시됩니다."
+            "value": "페어링 코드는 이 화면과 Dynamic Island 및 알림에 표시됩니다."
           }
         },
         "ru": {
@@ -35106,7 +35456,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "설정에서 이 코드를 입력하면 페어링이 완료됩니다."
+            "value": "설정에서 이 코드를 입력하여 페어링을 완료합니다."
           }
         },
         "ru": {
@@ -35386,7 +35736,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS가 백그라운드 페어링 작업을 시작하지 못했습니다. GestaltX를 열어 두거나 잠시 후 다시 시도하세요."
+            "value": "iOS가 백그라운드 페어링 작업을 시작하지 못했습니다. GestaltX를 열어 두거나 잠시 후 다시 시도하십시오."
           }
         },
         "ru": {
@@ -35596,7 +35946,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "하드웨어 ID 복원"
+            "value": "하드웨어 식별 정보 복원"
           }
         },
         "ru": {
@@ -35666,7 +36016,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 백업에서 원래 제품, 보드, CPU 및 모델 번호만 복원합니다. AI 및 지역 설정은 유지됩니다. 재시동 후 Face ID와 받아쓰기를 테스트하세요."
+            "value": "이 백업에서 원본 제품, 보드, CPU 및 모델 번호만 복원합니다. AI 및 지역 설정은 유지됩니다. 기기를 재시동한 후 Face ID와 받아쓰기를 테스트하십시오."
           }
         },
         "ru": {
@@ -35876,7 +36226,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "가져온 배경화면 팩을 삭제할까요?"
+            "value": "가져온 배경화면 팩을 삭제하겠습니까?"
           }
         },
         "ru": {
@@ -36016,7 +36366,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "유용하게 쓰고 계시다면 GitHub에서 스타를 눌러 주세요."
+            "value": "GestaltX가 유용하다면 GitHub에서 Star를 눌러주세요."
           }
         },
         "ru": {
@@ -36086,7 +36436,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub에서 스타 누르기"
+            "value": "GitHub에서 Star 누르기"
           }
         },
         "ru": {
@@ -36296,7 +36646,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "기기 콘솔에 연결할 수 없습니다. LocalDevVPN을 열고 연결될 때까지 기다린 후 다시 시도하세요."
+            "value": "기기 콘솔에 연결할 수 없습니다. LocalDevVPN을 열고 연결될 때까지 기다린 후 다시 시도하십시오."
           }
         },
         "ru": {
@@ -36366,7 +36716,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여기서 멈춰 있으면 LocalDevVPN을 열고 연결이 완료될 때까지 기다리세요."
+            "value": "이 화면에서 진행되지 않으면 LocalDevVPN을 열고 연결이 완료될 때까지 기다리십시오."
           }
         },
         "ru": {

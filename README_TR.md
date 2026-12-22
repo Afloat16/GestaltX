@@ -18,7 +18,7 @@ iPhone ve iPad için bir MobileGestalt düzenleyicisi. [huamidev](https://github
 | Kategori | Ön ayarlar ve araçlar |
 | --- | --- |
 | Ekran | Dynamic Island yeteneği ve düzeni, Always-On Display, AOD Canlılığı, yüksek parlaklıklı AOD, AOD flipbook, HDR fotoğraf görüntüleme, duvar kağıdı paralaksı, Liquid Glass düşük güçlü işleme, deneysel PWM ve DisplayPort bayrakları |
-| Cihaz | Model adı, açılış/kapanış tonu, şarj sınırı, dokunarak uyandırma, Kamera Denetimi ayarları, Eylem Düğmesi ayarları, Çarpışma SOS, Ses Karışımı, Uzamsal FaceTime sesi |
+| Cihaz | Model adı, açılış/kapanış tonu, şarj sınırı, dokunarak uyandırma, Kamera Denetimi ayarları, Eylem Düğmesi ayarları, Çarpışma SOS, Ses Karışımı, Uzamsal FaceTime sesi ve CH/A Kısıtlamasını Kaldır (green-tea / not-green-tea önbellek bayrakları; Siri AI / Apple Intelligence'ı etkinleştirme ve eSIM ekleme sınırını kaldırma denemesi) |
 | iPad | Apple Pencil ayarları, Stage Manager yeteneği, iPad uygulama uyumluluğu |
 | Zekâ | Bağımsız bölge kodu seçenekleri, Apple Intelligence yetenek bayrağı, cihaz üzerinde Siri, Ses Zekâsı, Kişisel Çevirmen, Fotoğraflar Temizleme, El Yazısı Sentezi, sürekli dinleyen Hey Siri ve Çin anakarası cihazlarında etkinleştirme denemeleri için satış bölgesi seçenekleri |
 | Gelişmiş | Apple dahili özellik bayrakları, açık etkinleştirme onayıyla sistem genelinde InternalBuild bayrağı, dahili ayarlar paketi, Security Research Device bayrağı |
