@@ -25696,13 +25696,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Additional Options"
+            "value": "Remove CH/A Restriction"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "附加选项"
+            "value": "解除 CH/A 限制"
           }
         },
         "es": {
@@ -25750,13 +25750,13 @@
         "zh-Hant-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "附加選項"
+            "value": "解除 CH/A 限制"
           }
         },
         "zh-Hant-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "附加選項"
+            "value": "解除 CH/A 限制"
           }
         }
       }
