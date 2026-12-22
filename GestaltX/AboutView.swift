@@ -57,7 +57,7 @@ struct AboutView: View {
                         Image(systemName: "shippingbox").font(.title3).foregroundStyle(.blue)
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Splork").font(.headline).foregroundStyle(.primary)
-                            Text("hotd0g 的 fork · huami1314 & lostfnm (原作者)").font(.caption).foregroundStyle(.secondary)
+                            Text("hotd0g fork · huami1314 & lostfnm").font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
                         Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.tertiary)
