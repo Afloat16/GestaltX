@@ -30,7 +30,7 @@ struct AboutView: View {
                     set: { model.selectAccessRoute($0) }
                 )) {
                     Text("Auto").tag(0)
-                    Text("hotd0g").tag(1)
+                    Text("splork").tag(1)
                     Text("worse_query").tag(2)
                 }
                 .pickerStyle(.segmented)
@@ -41,23 +41,23 @@ struct AboutView: View {
                 Text(L("Auto picks the route that works on this OS and falls back when needed. Manual modes use only the selected exploit. Log entries are tagged with the exploit actually used."))
             }
             Section(L("Special Thanks")) {
-                Link(destination: URL(string: "https://github.com/forcequitOS/worse_query")!) {
-                    HStack(spacing: 12) {
-                        Image(systemName: "cpu").font(.title3).foregroundStyle(.blue)
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("worse_query").font(.headline).foregroundStyle(.primary)
-                            Text("forcequitOS · Taj C").font(.caption).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.tertiary)
-                    }.padding(.vertical, 6)
-                }
                 Link(destination: URL(string: "https://github.com/huami1314/splork")!) {
                     HStack(spacing: 12) {
                         Image(systemName: "shippingbox").font(.title3).foregroundStyle(.blue)
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Splork").font(.headline).foregroundStyle(.primary)
                             Text("hotd0g fork · huami1314 & lostfnm").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.tertiary)
+                    }.padding(.vertical, 6)
+                }
+                Link(destination: URL(string: "https://github.com/forcequitOS/worse_query")!) {
+                    HStack(spacing: 12) {
+                        Image(systemName: "cpu").font(.title3).foregroundStyle(.blue)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("worse_query").font(.headline).foregroundStyle(.primary)
+                            Text("forcequitOS · Taj C").font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
                         Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.tertiary)

@@ -52,7 +52,7 @@ extern NSString *const GXAccessRouteDefaultsKey;
 GXAccessRoute GXAccessRouteSelected(void);
 /// Persist a route and drop the previous hotd0g connection/cache.
 void GXSetAccessRoute(GXAccessRoute route);
-/// "auto" / "hotd0g" / "worse_query".
+/// "auto" / "splork" / "worse_query".
 NSString *GXAccessRouteName(GXAccessRoute route);
 
 @interface GXHotd0gAccess : NSObject

@@ -42,18 +42,18 @@ static void GXHLog(NSString *format, ...) {
     va_start(arguments, format);
     NSString *line = [[NSString alloc] initWithFormat:format arguments:arguments];
     va_end(arguments);
-    NSLog(@"[hotd0g] %@", line);
+    NSLog(@"[splork] %@", line);
     {
         NSString *documents = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
         NSString *path = [documents stringByAppendingPathComponent:@"gestaltx.log"];
-        NSString *payload = [[@"[hotd0g] " stringByAppendingString:line] stringByAppendingString:@"\n"];
+        NSString *payload = [[@"[splork] " stringByAppendingString:line] stringByAppendingString:@"\n"];
         NSFileHandle *handle = [NSFileHandle fileHandleForWritingAtPath:path];
         if (handle) { [handle seekToEndOfFile]; [handle writeData:[payload dataUsingEncoding:NSUTF8StringEncoding]]; [handle closeFile]; }
         else { [payload writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:nil]; }
     }
     [[NSNotificationCenter defaultCenter] postNotificationName:@"GestaltX.worse_query.log"
                                                        object:nil
-                                                     userInfo:@{@"message": [@"[hotd0g] " stringByAppendingString:line]}];
+                                                     userInfo:@{@"message": [@"[splork] " stringByAppendingString:line]}];
 }
 
 #pragma mark - daemon interface
@@ -1063,7 +1063,7 @@ static NSNumber *GXHDInodeForPath(NSString *path) {
 
 + (NSString *)descriptionForError:(int64_t)code {
     switch (code) {
-        case GXHotd0gErrorUnsupported: return @"hotd0g is unavailable on this build";
+        case GXHotd0gErrorUnsupported: return @"splork is unavailable on this build";
         case GXHotd0gErrorConnect: return @"VoiceShortcuts.xpc did not answer";
         case GXHotd0gErrorCarrier: return @"no usable carrier bookmark";
         case GXHotd0gErrorForge: return @"bookmark rewrite failed";
@@ -1072,7 +1072,7 @@ static NSNumber *GXHDInodeForPath(NSString *path) {
         case GXHotd0gErrorNoInode: return @"target inode is unknown";
         case GXHotd0gErrorConsume: return @"the scope token was rejected";
         case GXHotd0gErrorOutside: return @"target is outside every reachable root";
-        default: return @"unknown hotd0g failure";
+        default: return @"unknown splork failure";
     }
 }
 
@@ -1096,7 +1096,7 @@ void GXSetAccessRoute(GXAccessRoute route) {
 
 NSString *GXAccessRouteName(GXAccessRoute route) {
     switch (route) {
-        case GXAccessRouteHotd0g: return @"hotd0g";
+        case GXAccessRouteHotd0g: return @"splork";
         case GXAccessRouteWorseQuery: return @"worse_query";
         default: return @"auto";
     }

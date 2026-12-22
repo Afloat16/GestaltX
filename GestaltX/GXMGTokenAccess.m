@@ -463,7 +463,7 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
         diagnostics[@"os"] = osText;
         if (!groups.count) {
             gMGLogTag = selectedRoute == GXAccessRouteWorseQuery ? @"worse_query" :
-                        (selectedRoute == GXAccessRouteHotd0g ? @"hotd0g" : @"access");
+                        (selectedRoute == GXAccessRouteHotd0g ? @"splork" : @"access");
             GXMLog(@"acquire path=%@ os=%@ route=%@: no usable signed App Group", path, osText, GXAccessRouteName(selectedRoute));
             return GXMGTokenErrorNoGroup;
         }
@@ -471,18 +471,18 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
         // Manual hotd0g on pre-27.3: hotd0g parent grant (Photos route) plus the
         // legacy App Group container query that produces the MG scope on this OS.
         if (selectedRoute == GXAccessRouteHotd0g && !needRace) {
-            gMGLogTag = @"hotd0g";
-            diagnostics[@"mode"] = @"hotd0g+legacy";
-            GXMLog(@"acquire path=%@ os=%@ route=hotd0g (parent grant + legacy App Group query) groups=%@",
+            gMGLogTag = @"splork";
+            diagnostics[@"mode"] = @"splork+legacy";
+            GXMLog(@"acquire path=%@ os=%@ route=splork (parent grant + legacy App Group query) groups=%@",
                    path, osText, [groups componentsJoinedByString:@","] ?: @"-");
             int64_t parentHandle = GXMGGrantAppGroupParent(diagnostics);
             BOOL parentWritable = GXMGTestParentWrite(diagnostics);
             diagnostics[@"canRace"] = @(parentWritable);
             if (parentHandle < 0 || !parentWritable) {
-                GXMLog(@"hotd0g parent grant did not open the App Group parent; trying legacy App Group query");
+                GXMLog(@"splork parent grant did not open the App Group parent; trying legacy App Group query");
             }
             gMGLogTag = @"mgcache";
-            GXMLog(@"legacy App Group query (selected route=hotd0g)");
+            GXMLog(@"legacy App Group query (selected route=splork)");
             int64_t handle = GXMGTokenErrorLegacyFailed;
             for (NSString *group in groups) {
                 handle = GXMGLegacyTokenForGroup(group, diagnostics);
@@ -500,7 +500,7 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
                 GXMLog(@"granted handle=%lld cachesWritable=%d", (long long)handle, writable);
                 return handle;
             }
-            gMGLogTag = @"hotd0g";
+            gMGLogTag = @"splork";
             GXMLog(@"failed: %@ (%lld)", [self descriptionForError:handle], (long long)handle);
             return handle;
         }
@@ -529,7 +529,7 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
         }
 
         // iOS 27.3+: hotd0g parent grant + single-group race.
-        gMGLogTag = @"hotd0g";
+        gMGLogTag = @"splork";
         diagnostics[@"mode"] = @"race";
         GXMLog(@"acquire path=%@ os=%@ selected=%@ mode=race groups=%@",
                path, osText, GXAccessRouteName(selectedRoute), [groups componentsJoinedByString:@","] ?: @"-");
@@ -560,7 +560,7 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
         }
         if (selectedRoute == GXAccessRouteAuto) {
             gMGLogTag = @"worse_query";
-            GXMLog(@"hotd0g race failed; trying worse_query legacy route");
+            GXMLog(@"splork race failed; trying worse_query legacy route");
             for (NSString *group in groups) {
                 handle = GXMGLegacyTokenForGroup(group, diagnostics);
                 if (handle >= 0) break;
@@ -575,7 +575,7 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
             handle = GXMGTokenErrorRaceFailed;
         }
         diagnostics[@"handle"] = @(handle);
-        gMGLogTag = selectedRoute == GXAccessRouteHotd0g ? @"hotd0g" : @"access";
+        gMGLogTag = selectedRoute == GXAccessRouteHotd0g ? @"splork" : @"access";
         GXMLog(@"failed: %@ (%lld)", [self descriptionForError:handle], (long long)handle);
         return handle;
     } @finally {
@@ -592,7 +592,7 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
         case GXMGTokenErrorUnsupported: return @"not a MobileGestalt cache path";
         case GXMGTokenErrorNoGroup: return @"no usable signed App Group";
         case GXMGTokenErrorLibrary: return @"container manager symbols unavailable";
-        case GXMGTokenErrorParentGrant: return @"hotd0g could not grant the App Group parent";
+        case GXMGTokenErrorParentGrant: return @"splork could not grant the App Group parent";
         case GXMGTokenErrorRaceFailed: return @"27.3 race did not obtain the MobileGestalt token";
         case GXMGTokenErrorLegacyFailed: return @"legacy symlink query returned no token";
         case GXMGTokenErrorConsume: return @"the MobileGestalt scope token was rejected";
