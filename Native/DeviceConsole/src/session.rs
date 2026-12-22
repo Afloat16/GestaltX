@@ -60,6 +60,7 @@ impl CancelToken {
 }
 
 struct Active {
+    claimed: bool,
     generation: u64,
     cancel: Arc<CancelToken>,
 }
@@ -80,23 +81,28 @@ pub fn begin() -> Option<(u64, Arc<CancelToken>)> {
     }
     let generation = NEXT_GENERATION.fetch_add(1, Ordering::SeqCst);
     let cancel = Arc::new(CancelToken::new());
-    *guard = Some(Active { generation, cancel: cancel.clone() });
+    *guard = Some(Active { claimed: false, generation, cancel: cancel.clone() });
     Some((generation, cancel))
 }
 
-/// The cancel token for `generation`, if it is the active session.
-pub fn token_for(generation: u64) -> Option<Arc<CancelToken>> {
-    let guard = ACTIVE.lock().ok()?;
-    match guard.as_ref() {
-        Some(active) if active.generation == generation => Some(active.cancel.clone()),
-        _ => None,
+/// Claim the reserved generation once, across both pairing and capture workers.
+pub fn claim(generation: u64) -> Option<Arc<CancelToken>> {
+    let mut guard = ACTIVE.lock().ok()?;
+    let active = guard.as_mut()?;
+    if active.generation != generation || active.claimed {
+        return None;
     }
+    active.claimed = true;
+    Some(active.cancel.clone())
 }
 
 /// Signal cancellation for a specific generation. A stale generation (already
 /// ended, or superseded) is ignored, so a late cancel never kills a new session.
 pub fn cancel(generation: u64) {
-    if let Some(token) = token_for(generation) {
+    let token = ACTIVE.lock().ok().and_then(|guard| {
+        guard.as_ref().filter(|a| a.generation == generation).map(|a| a.cancel.clone())
+    });
+    if let Some(token) = token {
         token.cancel();
     }
 }
@@ -114,6 +120,8 @@ pub fn end(generation: u64) {
 mod tests {
     use super::*;
 
+    static TEST_LOCK: Mutex<()> = Mutex::new(());
+
     fn reset() {
         if let Ok(mut g) = ACTIVE.lock() {
             *g = None;
@@ -121,7 +129,34 @@ mod tests {
     }
 
     #[test]
+    fn one_worker_owns_a_generation_until_it_exits() {
+        let _serial = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        reset();
+        let (g, _) = begin().unwrap();
+        assert!(claim(g.wrapping_add(1)).is_none());
+        let first = claim(g).unwrap();
+        let duplicate = std::thread::spawn(move || claim(g)).join().unwrap();
+        cancel(g);
+        assert!(first.is_cancelled());
+        assert!(begin().is_none());
+        end(g);
+        assert!(duplicate.is_none());
+    }
+
+    #[test]
+    fn cancellation_before_worker_start_reaches_the_worker() {
+        let _serial = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        reset();
+        let (g, _) = begin().unwrap();
+        cancel(g);
+        let worker = claim(g).unwrap();
+        end(g);
+        assert!(worker.is_cancelled());
+    }
+
+    #[test]
     fn serializes_and_increments() {
+        let _serial = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         reset();
         let (g1, _t1) = begin().expect("first begin");
         assert!(begin().is_none(), "second begin must be refused while active");
@@ -133,6 +168,7 @@ mod tests {
 
     #[test]
     fn cancel_sets_token_and_is_generation_scoped() {
+        let _serial = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         reset();
         let (g, token) = begin().expect("begin");
         assert!(!token.is_cancelled());
@@ -146,6 +182,7 @@ mod tests {
 
     #[test]
     fn end_is_generation_guarded() {
+        let _serial = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         reset();
         let (g1, _t1) = begin().expect("begin");
         // A stale end() for a previous generation must not free a newer slot.

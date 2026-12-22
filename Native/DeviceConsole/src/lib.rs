@@ -192,8 +192,8 @@ pub unsafe extern "C" fn gx_pairing_run_host(
     }
     *out = GXPairResult::empty();
 
-    let Some(token) = session::token_for(generation) else {
-        (*out).error = cstr("pairing session is not active");
+    let Some(token) = session::claim(generation) else {
+        (*out).error = cstr("pairing session is not active or already in use");
         return 3;
     };
 
@@ -278,9 +278,9 @@ pub unsafe extern "C" fn gx_syslog_run(
     ctx: *mut c_void,
     out_error: *mut *mut c_char,
 ) -> i32 {
-    let Some(token) = session::token_for(generation) else {
+    let Some(token) = session::claim(generation) else {
         if !out_error.is_null() {
-            *out_error = cstr("syslog session is not active");
+            *out_error = cstr("syslog session is not active or already in use");
         }
         return 3;
     };
