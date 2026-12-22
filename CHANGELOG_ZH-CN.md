@@ -2,6 +2,23 @@
 
 [English](CHANGELOG.md) | 简体中文
 
+## [1.2.0] - 2026-12-22
+
+构建号 `12222100`。
+
+### 新增
+
+- hotd0g/Splork 访问后端与统一的 MobileGestalt cache 路由：iOS 26.0–27.2 使用 legacy App Group 查询，iOS 27.3+ 使用 hotd0g 父目录授权 + 单组 race。
+- 关于页新增路由选择：Auto、splork、worse_query，并按实际使用的漏洞打日志标签（`[splork]`、`[worse_query]`、`[mgcache]`）。
+- 应用与文档支持范围更新为 iOS 26.0–27.4 Beta。
+- 关于页 Special Thanks 新增 Splork（huami1314 与 lostfnm 的 hotd0g fork）。
+- 「附加选项」预设更名为 **解除 CH/A 限制**。
+
+### 调整
+
+- 访问日志会标明实际运行的漏洞；路径不匹配的 scope 会被拒绝，写入失败时会如实提示原文件未被改动。
+- 通用设备读写统一遵循所选访问路由。
+
 ## [1.1.1] - 2026-11-14
 
 构建号 `11140102`。

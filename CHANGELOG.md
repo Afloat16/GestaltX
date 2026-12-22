@@ -2,6 +2,23 @@
 
 English | [简体中文](CHANGELOG_ZH-CN.md)
 
+## [1.2.0] - 2026-12-22
+
+Build `12222100`.
+
+### Added
+
+- hotd0g/Splork access backend and unified MobileGestalt cache route: legacy App Group query on iOS 26.0–27.2, hotd0g parent grant + single-group race on iOS 27.3+.
+- Oracle-free route selection in About: Auto, splork, and worse_query, with per-route log tags (`[splork]`, `[worse_query]`, `[mgcache]`).
+- iOS 26.0 through 27.4 Beta compatibility support in the app and documentation.
+- Splork (hotd0g fork by huami1314 & lostfnm) credited in About.
+- Additional Options preset relabelled as **Remove CH/A Restriction**.
+
+### Changed
+
+- Access logging now names the exploit that actually ran; scope path mismatches are rejected and failed writes report the original file as untouched.
+- Generic device reads/writes pick the selected access route consistently.
+
 ## [1.1.1] - 2026-11-14
 
 Build `11140102`.
