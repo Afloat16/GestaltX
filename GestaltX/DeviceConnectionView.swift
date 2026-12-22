@@ -1,14 +1,28 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import SwiftUI
+import UniformTypeIdentifiers
 #if canImport(UIKit)
 import UIKit
 #endif
 
 /// Device-level pairing. Capture and VPN status live with the audio library;
 /// other features reuse this same pairing record.
+/// UIKit document-picker delegate bridging into the connection model.
+/// Holds a weak model reference that `attach` fills in before each use.
+private final class ClassicPickerDelegate: NSObject, UIDocumentPickerDelegate {
+    weak var connection: DeviceConnectionModel?
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard let url = urls.first, let connection else { return }
+        connection.importClassic(url)
+    }
+}
+
 struct DeviceConnectionView: View {
     @StateObject private var connection = DeviceConnectionModel()
     @State private var copiedCode = false
+    /// Held strongly: UIDocumentPickerViewController's delegate is weak, so a
+    /// freshly created one would be released right after presenting.
+    @State private var classicPickerDelegate = ClassicPickerDelegate()
 
     var body: some View {
         List {
@@ -22,6 +36,7 @@ struct DeviceConnectionView: View {
             }
 
             pairingSection
+            classicImportSection
         }
         .navigationTitle(L("Device Pairing"))
         .navigationBarTitleDisplayMode(.inline)
@@ -117,6 +132,48 @@ struct DeviceConnectionView: View {
                     .tint(.red)
             }
         }
+    }
+
+    // MARK: - Classic pairing import (direct loopback, no VPN)
+
+    @ViewBuilder private var classicImportSection: some View {
+        Section {
+            if connection.hasImportedClassic {
+                Label(L("Classic lockdown pairing imported — direct loopback (no VPN) is active."), systemImage: "checkmark.seal")
+                    .foregroundStyle(.green)
+                Button(role: .destructive) { connection.removeImportedClassic() } label: {
+                    Label(L("Remove Imported Pairing"), systemImage: "trash")
+                }
+                .tint(.red)
+            } else {
+                Button { presentClassicPicker() } label: {
+                    Label(L("Import Mac Pairing File"), systemImage: "square.and.arrow.down")
+                }
+            }
+        } header: {
+            Text(L("Direct Loopback (No VPN)"))
+        } footer: {
+            Text(L("Import the classic lockdown pairing record extracted on a Mac (/var/db/lockdown/<UDID>.plist). With it, GestaltX talks to lockdownd on this phone over the mapped-IPv6 loopback — no LocalDevVPN needed. Remove it to go back to RemotePairing + VPN."))
+        }
+    }
+
+    /// Present the system document picker over whatever view controller is
+    /// showing this screen. SwiftUI's fileImporter attached inside a List row
+    /// does not reliably present on iOS 26+, so this uses UIKit directly.
+    private func presentClassicPicker() {
+        #if canImport(UIKit)
+        guard let scene = UIApplication.shared.connectedScenes
+            .compactMap({ $0 as? UIWindowScene }).first,
+              let root = scene.keyWindow?.rootViewController else { return }
+        // Walk up to the topmost presented controller.
+        var top = root
+        while let presented = top.presentedViewController { top = presented }
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.propertyList, .xml, .data, .item], asCopy: true)
+        classicPickerDelegate.connection = connection
+        picker.delegate = classicPickerDelegate
+        picker.allowsMultipleSelection = false
+        top.present(picker, animated: true)
+        #endif
     }
 
     private var pairingInstructions: some View {

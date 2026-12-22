@@ -95,6 +95,15 @@ struct NotificationCaptureView: View {
                 Text(vpnStatusText)
                     .foregroundStyle(connection.vpnState == .unavailable ? .red : .secondary)
             }
+            if !connection.directCandidates.isEmpty {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Direct hosts").font(.caption).foregroundStyle(.secondary)
+                    Text(connection.directCandidates.joined(separator: "\n"))
+                        .font(.caption2.monospaced())
+                        .foregroundStyle(.secondary)
+                        .lineLimit(6)
+                }
+            }
             if connection.vpnState == .unavailable {
                 Button { connection.openLocalDevVPN() } label: {
                     Label(L("Open LocalDevVPN"), systemImage: "arrow.up.forward.app")

@@ -13,6 +13,7 @@
 
 #import "GXDeviceIdentity.h"
 #import "GXCustomizationAccess.h"
+#import "GXProbeShim.h"
 
 // Native device console (gx_device_console). Declarations only; the symbols are
 // linked when the app is built with the GXDEVICECONSOLE compilation condition and

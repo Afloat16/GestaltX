@@ -47,6 +47,41 @@ actor DevicePairingStore {
         directory.appendingPathComponent("Native/gestaltx_pairing.plist").path
     }
 
+    /// A classic lockdown pairing record imported by the user (e.g. the Mac's
+    /// `/var/db/lockdown/<UDID>.plist`), enabling the direct mapped-IPv6
+    /// loopback with no VPN. Takes precedence over the RPPairing record.
+    nonisolated private var importedClassicPath: String {
+        directory.appendingPathComponent("Native/lockdown_pairing.plist").path
+    }
+
+    nonisolated func hasImportedClassic() -> Bool {
+        FileManager.default.fileExists(atPath: importedClassicPath)
+    }
+
+    /// Import a classic lockdown pairing plist. Validated to carry the keys the
+    /// lockdown session needs (HostID + certificates); anything else is refused
+    /// so a stray RemotePairing record cannot silently take over.
+    nonisolated func importClassic(from url: URL) throws {
+        let secured = url.startAccessingSecurityScopedResource()
+        defer { if secured { url.stopAccessingSecurityScopedResource() } }
+        let data = try Data(contentsOf: url)
+        let pl = try PropertyListSerialization.propertyList(from: data, options: [], format: nil)
+        guard let dict = pl as? [String: Any],
+              dict["HostID"] is String,
+              dict["HostCertificate"] != nil,
+              dict["RootCertificate"] != nil else {
+            throw NSError(domain: "DevicePairingStore", code: 1,
+                          userInfo: [NSLocalizedDescriptionKey: "Not a classic lockdown pairing file (missing HostID/certificates)."])
+        }
+        try FileManager.default.createDirectory(at: directory.appendingPathComponent("Native", isDirectory: true), withIntermediateDirectories: true)
+        try data.write(to: URL(fileURLWithPath: importedClassicPath),
+                       options: [.atomic, .completeFileProtection])
+    }
+
+    nonisolated func removeImportedClassic() {
+        try? FileManager.default.removeItem(atPath: importedClassicPath)
+    }
+
     /// Directory for the native pairing file, created on demand. Private,
     /// excluded from backup, complete file protection.
     func pairingDirectory() -> URL {
@@ -97,6 +132,11 @@ actor DevicePairingStore {
     /// Path that can actually be read right now, or nil when the native record
     /// is gone and the user must pair again.
     func currentPairingPath() -> String? {
+        // An imported classic lockdown record wins: it is what the direct
+        // mapped-IPv6 loopback path speaks (lockdown StartSession, not RSD).
+        if FileManager.default.fileExists(atPath: importedClassicPath) {
+            return importedClassicPath
+        }
         load()
         guard var current = record else { return nil }
         if FileManager.default.fileExists(atPath: current.pairingFilePath) {

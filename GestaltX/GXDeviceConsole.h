@@ -105,6 +105,12 @@ int32_t gx_syslog_run(uint64_t generation,
                       void *ctx,
                       char **out_error);
 
+// ---- Loopback diagnostic FFI (implemented by unix_diag.rs when linked) -----
+
+char *gx_unix_diag(void);
+char *gx_unix_pair(const char *name, const char *pairing_path);
+char *gx_unix_coredevice(const char *pairing_path);
+
 #ifdef __cplusplus
 }
 #endif

@@ -27,6 +27,9 @@ final class DeviceConnectionModel: ObservableObject {
     @Published private(set) var record: DevicePairingRecord?
     @Published private(set) var busy = false
     @Published private(set) var vpnState: VPNState = .unknown
+    /// Hosts the direct mapped-IPv6 probe tried (shown on the capture page so
+    /// the user can report what cellular-only interfaces offered).
+    @Published private(set) var directCandidates: [String] = []
     @Published var message: String?
     @Published var loopbackHost: String = ""
 
@@ -46,6 +49,12 @@ final class DeviceConnectionModel: ObservableObject {
             let existing = await store.current()
             if let existing, await store.currentPairingPath() != nil {
                 self.record = existing
+                self.state = .paired
+            } else if store.hasImportedClassic() {
+                // A classic lockdown record is imported: the direct mapped-IPv6
+                // loopback is usable without a GestaltX self-pairing, so treat
+                // the device as paired for capture.
+                self.record = nil
                 self.state = .paired
             } else if existing != nil {
                 // The index survived but the native record did not. Keep the
@@ -178,6 +187,19 @@ final class DeviceConnectionModel: ObservableObject {
         if showProgress || vpnState == .unknown { vpnState = .checking }
         let task = Task<String?, Never> { @MainActor [weak self] in
             guard let self else { return nil }
+            // Direct loopback first: dial lockdownd on [::ffff:<own IPv4>]:62078.
+            // With a classic pairing record imported (or any lockdown record) this
+            // needs no VPN at all — the sandbox lets the mapped spelling through.
+            let mapped = LoopbackRoute.directMappedHosts()
+            self.directCandidates = mapped
+            NSLog("GestaltX checkVPN direct hosts=%@", mapped as NSArray)
+            if let host = await LoopbackRoute.firstDirectReachable(in: mapped) {
+                NSLog("GestaltX checkVPN direct ok host=%@", host)
+                self.vpnState = .ready(host)
+                DeviceConsole.shared.setTargetHosts([host])
+                return host
+            }
+            NSLog("GestaltX checkVPN direct probe failed, falling back to VPN gateways")
             let hosts = LoopbackRoute.candidateHosts(userConfigured: self.loopbackHost.isEmpty ? [] : [self.loopbackHost])
             if let host = await LoopbackRoute.firstReachable(in: hosts) {
                 self.vpnState = .ready(host)
@@ -197,6 +219,30 @@ final class DeviceConnectionModel: ObservableObject {
     /// Resolve the native pairing file against the current data container.
     func currentPairingPath() async -> String? {
         await store.currentPairingPath()
+    }
+
+    // MARK: - Classic lockdown pairing import (direct loopback)
+
+    var hasImportedClassic: Bool { store.hasImportedClassic() }
+
+    func importClassic(_ url: URL) {
+        do {
+            try store.importClassic(from: url)
+            message = L("Classic pairing imported. Direct loopback (no VPN) is now active.")
+            objectWillChange.send()
+        } catch {
+            message = error.localizedDescription
+        }
+    }
+
+    func removeImportedClassic() {
+        store.removeImportedClassic()
+        message = L("Imported pairing removed. Back to RemotePairing + VPN.")
+        objectWillChange.send()
+    }
+
+    func refreshImportedClassic() {
+        objectWillChange.send()
     }
 
     /// Best-effort deep link; LocalDevVPN has no documented public scheme, so

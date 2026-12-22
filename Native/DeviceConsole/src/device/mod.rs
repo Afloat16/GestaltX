@@ -10,7 +10,7 @@
 //!     cancelled through `tokio::select!`.
 //!   * The pairing PIN and key material are never logged.
 
-use std::ffi::{c_char, c_void, CString};
+use std::ffi::{CStr, c_char, c_void, CString};
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::sync::{Arc, Mutex};
 
@@ -162,6 +162,15 @@ fn resolve_target_hosts() -> Vec<String> {
             }
         }
     }
+    // Direct loopback candidates: our own interface IPv4s in IPv4-mapped
+    // IPv6 spelling. Tried by the Lockdown fallback ahead of VPN gateways, so
+    // a paired phone with the wireless-lockdown switch on connects with no VPN.
+    for own in own_v4_addrs() {
+        let s = format!("::ffff:{own}");
+        if !targets.contains(&s) {
+            targets.push(s);
+        }
+    }
     // Known default loopback-VPN gateways. Never 127.0.0.1: connecting to it
     // makes remotepairingdeviced drop the control channel until Developer Mode
     // is toggled.
@@ -172,6 +181,48 @@ fn resolve_target_hosts() -> Vec<String> {
         }
     }
     targets
+}
+
+/// IPv4 addresses of this device's own interfaces (en first), for the direct
+/// mapped-IPv6 loopback: dialling `[::ffff:<own v4>]:62078` slips past the
+/// container sandbox's `localhost:<port>` rule (it matches the IPv4 spelling
+/// only) while lockdownd classifies the peer as wireless — no VPN needed.
+pub fn own_v4_addrs() -> Vec<String> {
+    #[repr(C)]
+    struct IfAddrs {
+        next: *mut IfAddrs,
+        name: *const c_char,
+        flags: u32,
+        addr: *mut u8,
+    }
+    extern "C" {
+        fn getifaddrs(ifap: *mut *mut IfAddrs) -> i32;
+        fn freeifaddrs(ifa: *mut IfAddrs);
+    }
+    let mut out: Vec<(String, String)> = Vec::new();
+    unsafe {
+        let mut head: *mut IfAddrs = std::ptr::null_mut();
+        if getifaddrs(&mut head) == 0 {
+            let mut cur = head;
+            while !cur.is_null() {
+                let ifa = &*cur;
+                if !ifa.addr.is_null() {
+                    let fam = *ifa.addr.add(1);
+                    if fam == 2 {
+                        let b = std::slice::from_raw_parts(ifa.addr.add(4), 4);
+                        let name = CStr::from_ptr(ifa.name).to_string_lossy().into_owned();
+                        if !name.starts_with("lo") && !name.starts_with("utun") {
+                            out.push((name, format!("{}.{}.{}.{}", b[0], b[1], b[2], b[3])));
+                        }
+                    }
+                }
+                cur = ifa.next;
+            }
+            freeifaddrs(head);
+        }
+    }
+    out.sort_by_key(|(n, _)| if n == "en0" { 0 } else if n.starts_with("en") { 1 } else { 2 });
+    out.into_iter().map(|(_, ip)| ip).collect()
 }
 
 // ---------------------------------------------------------------------------
@@ -294,12 +345,20 @@ async fn try_lockdown(
     last_err: &mut String,
 ) -> Option<AppDeviceTunnel> {
     for ip_str in target_ips {
-        let Ok(ip) = ip_str.parse::<Ipv4Addr>() else { continue };
-        if ip.is_loopback() {
+        // Plain IPv4 (e.g. a VPN gateway) or an IPv4-mapped IPv6 spelling
+        // (`::ffff:<ip>` — the direct loopback path).
+        let addr: IpAddr = if let Ok(v4) = ip_str.parse::<Ipv4Addr>() {
+            IpAddr::V4(v4)
+        } else if let Ok(v6) = ip_str.parse::<std::net::Ipv6Addr>() {
+            IpAddr::V6(v6)
+        } else {
+            continue;
+        };
+        if addr.is_loopback() {
             continue;
         }
         let provider = TcpProvider {
-            addr: IpAddr::V4(ip),
+            addr,
             scope_id: None,
             pairing_file: pf.clone(),
             label: "GestaltX".to_string(),
