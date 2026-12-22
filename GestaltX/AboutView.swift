@@ -52,6 +52,17 @@ struct AboutView: View {
                         Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.tertiary)
                     }.padding(.vertical, 6)
                 }
+                Link(destination: URL(string: "https://github.com/huami1314/splork")!) {
+                    HStack(spacing: 12) {
+                        Image(systemName: "shippingbox").font(.title3).foregroundStyle(.blue)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Splork").font(.headline).foregroundStyle(.primary)
+                            Text("hotd0g 的 fork · huami1314 & lostfnm (原作者)").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.tertiary)
+                    }.padding(.vertical, 6)
+                }
             }
             Section {
                 NavigationLink { CreditsView() } label: { Label(L("Credits & Licenses"), systemImage: "text.book.closed") }
@@ -130,7 +141,7 @@ struct CompatibilityView: View {
             Section(L("worse_query")) {
                 Text(VersionSupport.range).font(.headline)
                 LabeledContent("iOS 26.x", value: L("Supported"))
-                LabeledContent("iOS 27.x", value: L("Supported"))
+                LabeledContent("iOS 27.0 – 27.4 Beta", value: L("Supported"))
                 Text(L("Available paths and MobileGestalt presets vary by device and OS build."))
                     .font(.subheadline).foregroundStyle(.secondary)
                 Link(L("Read Upstream Compatibility"), destination: URL(string: "https://github.com/forcequitOS/worse_query")!)

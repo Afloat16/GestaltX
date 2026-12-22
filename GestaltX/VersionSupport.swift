@@ -3,10 +3,12 @@ import Foundation
 
 enum VersionSupport {
     // Supported OS versions; individual capabilities still depend on device access.
-    static let range = "iOS 26.x – 27.x"
+    static let range = "iOS 26.0 – 27.4 Beta"
 
     static func contains(_ version: OperatingSystemVersion) -> Bool {
-        version.majorVersion == 26 || version.majorVersion == 27
+        if version.majorVersion == 26 { return true }
+        if version.majorVersion == 27 { return version.minorVersion <= 4 }
+        return false
     }
     static var current: Bool { contains(ProcessInfo.processInfo.operatingSystemVersion) }
     static var label: String { L(current ? "Supported" : "Unsupported") }
